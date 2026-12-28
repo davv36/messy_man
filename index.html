@@ -83,6 +83,7 @@ button{
 }
 button:hover{filter:brightness(1.05)}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 #b57e39}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 #autoStatus{
   flex:1;background:#22352c;border:1px solid #4e695a;border-radius:10px;
   color:#cfe2d6;font-size:10.5px;font-weight:800;padding:8px 8px;
@@ -106,13 +107,13 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #b57e39}
   backdrop-filter:blur(3px);overflow:hidden;
 }
 .dialog{
-  width:min(100%,415px);max-height:100%;display:flex;flex-direction:column;
+  width:min(100%,430px);max-height:100%;display:flex;flex-direction:column;
   background:#2b4236;border:2px solid #6b8873;border-radius:18px;
   padding:12px 14px;text-align:center;color:#fff;
-  box-shadow:0 18px 55px #0009;overflow:hidden;
+  box-shadow:0 18px 55px #0009;overflow:auto;
 }
-.dialog .emoji{font-size:28px;line-height:1;margin-bottom:2px}
-.dialog h2{font-size:19px;line-height:1.15;margin:0 0 2px;color:#ffecc9;font-weight:900}
+.dialog .emoji{font-size:26px;line-height:1;margin-bottom:2px}
+.dialog h2{font-size:18px;line-height:1.15;margin:0 0 2px;color:#ffecc9;font-weight:900}
 .dialog .tagline{
   font-size:10.5px;font-weight:800;letter-spacing:.7px;
   color:#f0c98e;text-transform:uppercase;margin:0 0 6px;
@@ -145,13 +146,13 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #b57e39}
 .badge.extreme{background:#ef615b;color:#3b0a08}
 .food-card strong{font-size:12px;line-height:1.15;color:#fff6e2}
 .food-card small{font-size:9px;color:#c2d4c8;line-height:1.15}
-.btn-row{display:flex;gap:8px;flex:none}
-.btn-row button{flex:1;font-size:13px;padding:9px 10px;min-height:38px}
+.btn-row{display:flex;gap:7px;flex:none;margin-top:4px}
+.btn-row button{flex:1;font-size:12.5px;padding:8px 10px;min-height:36px}
 
-/* Result screen & share box */
-.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0 8px}
+/* Result screen, share box & leaderboard submit */
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0 7px}
 .result-box{
-  background:#1f3228;border:1px solid #526d5b;border-radius:9px;padding:6px 5px;
+  background:#1f3228;border:1px solid #526d5b;border-radius:9px;padding:5px;
 }
 .result-box small{
   display:block;font-size:8px;letter-spacing:.7px;color:#b8c9be;font-weight:800;
@@ -177,6 +178,34 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 #b57e39}
 .share-status{
   font-size:10px;font-weight:800;color:#81d29b;min-height:13px;text-align:center;
 }
+.lb-submit-row{display:flex;gap:6px;align-items:center}
+.lb-input{
+  flex:1;min-width:0;height:34px;border-radius:8px;
+  border:1px solid #5a7a68;background:#16251e;color:#fff8e8;
+  padding:0 9px;font-size:12px;font-weight:700;outline:none;
+}
+.lb-input:focus{border-color:var(--gold)}
+.lb-submit-row button{min-height:34px;padding:5px 11px;font-size:11px;border-radius:8px;flex:none}
+.lb-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:7px}
+.lb-tab{
+  min-height:30px;padding:4px;font-size:10.5px;border-radius:8px;
+  background:#1f3228;color:#cfe2d6;border:1px solid #496656;box-shadow:none;
+}
+.lb-tab.active{background:var(--gold);color:#352719;border-color:var(--gold)}
+.lb-list{
+  background:#182820;border:1px solid #486353;border-radius:10px;
+  padding:6px;max-height:260px;overflow-y:auto;text-align:left;
+}
+.lb-row{
+  display:grid;grid-template-columns:28px 1fr 68px 56px;gap:6px;align-items:center;
+  padding:5px 6px;border-bottom:1px solid #2b4236;font-size:11.5px;
+}
+.lb-row:last-child{border-bottom:0}
+.lb-head{color:#b8c9be;font-size:9.5px;font-weight:900;text-transform:uppercase}
+.lb-rank{font-weight:900;color:#f0c98e}
+.lb-name{font-weight:800;color:#fff8e8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-score{font-weight:900;color:#81d29b;text-align:right;font-variant-numeric:tabular-nums}
+.lb-meta{color:#c0d3c6;font-size:10px;text-align:right;font-variant-numeric:tabular-nums}
 #hint{font-size:8.5px;color:#b8c9be;text-align:center;flex:none;padding-bottom:1px}
 
 /* Floating translucent challenge pop-up banner */
@@ -274,7 +303,6 @@ const init = () => {
   const wrap = $('sceneWrap');
   const W = 640, H = 900;
 
-  // Complete configuration for all 4 foods / venues / difficulties
   const FOODS = {
     icecream: {
       id:'icecream', name:'Ice Cream', difficulty:'Easy', badge:'easy', emoji:'🍦',
@@ -358,7 +386,6 @@ const init = () => {
     }
   };
 
-  // Explicitly initialized game state
   let selectedFoodId = 'pasty';
   let cfg = FOODS[selectedFoodId];
   let level = 0, playing = false, complete = false, eaten = 0, totalBites = 0, dipped = false, held = false;
@@ -366,31 +393,27 @@ const init = () => {
   let hitCooldown = 0, shakeTime = 0, shakeMag = 0, flashTime = 0, chewTime = 0;
   let lastFrameTime = performance.now();
   let elapsedTime = 0;
+  let lastRunSummary = null;
+  let scoreSubmittedForRun = false;
 
-  // Dynamic entities
   let hazards = [];
   let particles = [];
   let popups = [];
   let steamWisps = [];
   let spawnTimer = 0.8;
 
-  // Key scene coordinates
   const baseMouth = {x:320, y:210};
   const mouth = {x:320, y:210};
   const plate = {x:390, y:722};
   const dipPos = {x:500, y:718};
   const BITE_RADIUS = 74;
 
-  // Stall-triggered swooping bird state
   let stallTimer = 0, bestProgressY = 720, warningActive = false;
-
-  // Challenge 5 repeated Sneeze state
   let sneezeState = 'idle', sneezeTimer = 3.0, sneezeDuration = 0, sneezePenalty = 0;
   function nextSneezeDelay(){
     return cfg.sneezeMin + Math.random() * (cfg.sneezeMax - cfg.sneezeMin);
   }
 
-  // Seed ambient rising steam wisps
   for(let i = 0; i < 14; i++){
     steamWisps.push({
       x:78 + Math.random()*42,
@@ -412,7 +435,6 @@ const init = () => {
     el.className = mode;
   }
 
-  // Floating translucent challenge banner
   function showChallengeToast(){
     const toast = $('challengeToast');
     if(!toast) return;
@@ -507,7 +529,6 @@ const init = () => {
     shakeTime = Math.max(shakeTime, dur);
   }
 
-  // Drawing helpers
   function txt(t,x,y,size,color,align='center',weight=800){
     ctx.font = `${weight} ${size}px system-ui,-apple-system,sans-serif`;
     ctx.textAlign = align;
@@ -527,7 +548,6 @@ const init = () => {
     ctx.fill();
   }
 
-  // Hazard spawners
   function spawnHazard(){
     const dir = Math.random() < 0.5 ? 1 : -1;
     const startX = dir === 1 ? -70 : W + 70;
@@ -578,7 +598,6 @@ const init = () => {
     addPopup(cfg.birdCall, `${cfg.birdName.toUpperCase()} SWOOPING!`, W/2, 285, '#ff786b', 30);
   }
 
-  // 4 Themed Venue Backgrounds
   function drawVenueBackground(t){
     if(selectedFoodId==='icecream'){
       const wall = ctx.createLinearGradient(0,0,0,515);
@@ -680,7 +699,6 @@ const init = () => {
       ellipse(138,530,18,12,'#6bc94b'); ellipse(138,528,13,8,'#a3eb67');
       txt('SALSA',96,568,10,'#fff4dc','center',900);
     } else {
-      // Cornish Café (Pasty)
       const wall = ctx.createLinearGradient(0,0,0,500);
       wall.addColorStop(0,'#d9c3a0'); wall.addColorStop(0.55,'#efe0c6'); wall.addColorStop(1,'#dfcaa7');
       ctx.fillStyle=wall; ctx.fillRect(0,0,W,515);
@@ -704,7 +722,7 @@ const init = () => {
       roundRect(438,32,182,126,10,'#7b5334');
       roundRect(446,40,166,110,6,'#28362f');
       txt('THE CORNISH CAFÉ',529,63,13,'#f0c98e','center',900);
-      ctx.strokeStyle='#537061'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(462,72); ctx.lineTo(596,72); ctx.stroke();
+      ctx.strokeStyle='#537061'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(462,72); ctx.moveTo(596,72); ctx.stroke();
       txt('TODAY’S SPECIAL',529,92,10,'#cfe2d6','center',700);
       txt('STEAK & ALE',529,113,15,'#fff','center',900);
       txt('HAND-CRIMPED',529,131,11,'#eab36c','center',800);
@@ -839,7 +857,6 @@ const init = () => {
     }
   }
 
-  // 4 Themed Shirts
   function drawShirt(){
     ctx.save();
     ctx.beginPath();
@@ -1076,7 +1093,6 @@ const init = () => {
     if(flashTime>0) flashTime=Math.max(0,flashTime-dt);
     if(chewTime>0) chewTime=Math.max(0,chewTime-dt);
 
-    // Challenge 3: Wobbling Head
     if(playing && level===2){
       mouth.x = baseMouth.x + Math.sin(t*2.4)*95;
     } else {
@@ -1101,7 +1117,6 @@ const init = () => {
         spawnTimer = interval*(0.72 + Math.random()*0.55);
       }
 
-      // Stall-triggered swooping bird (Seagull / Pigeon / Quetzal)
       if(held){
         if(py < bestProgressY - 18){
           bestProgressY=py; stallTimer=Math.max(0,stallTimer-dt*1.8); warningActive=false;
@@ -1119,7 +1134,6 @@ const init = () => {
         stallTimer=0; warningActive=false;
       }
 
-      // Challenge 5: Repeated difficulty-scaled sneezes
       if(level===4){
         if(sneezeState==='idle'){
           sneezeTimer -= dt;
@@ -1153,7 +1167,6 @@ const init = () => {
       }
     }
 
-    // Move hazards & check collisions
     for(let i=hazards.length-1;i>=0;i--){
       const h=hazards[i]; h.life+=dt;
       if(h.type==='wasp'){
@@ -1226,6 +1239,74 @@ const init = () => {
     requestAnimationFrame(drawFrame);
   }
 
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  async function openLeaderboardModal(activeFood = selectedFoodId){
+    $('overlay').style.display='flex';
+    const tabs = Object.values(FOODS).map(f =>
+      `<button type="button" class="lb-tab ${f.id===activeFood?'active':''}" data-lb-food="${f.id}">${f.emoji} ${f.name.split(' ')[0]}</button>`
+    ).join('');
+
+    $('overlay').innerHTML = `<div class="dialog">
+      <div class="emoji">🏅</div>
+      <h2>Leaderboard</h2>
+      <div class="tagline">Lowest Final Shirt % Wins</div>
+      <div class="lb-tabs">${tabs}</div>
+      <div class="lb-list" id="lbList">
+        <div class="lb-row lb-head"><span>#</span><span>Player</span><span style="text-align:right">Final</span><span style="text-align:right">Time</span></div>
+        <div style="padding:14px;text-align:center;color:#c0d3c6;font-size:12px">Loading scores...</div>
+      </div>
+      <div class="btn-row" style="margin-top:8px">
+        <button type="button" id="lbBackBtn" class="btn-alt">BACK</button>
+      </div>
+    </div>`;
+
+    const loadTab = async (foodKey) => {
+      $('overlay').querySelectorAll('.lb-tab').forEach(b => b.classList.toggle('active', b.dataset.lbFood === foodKey));
+      const listEl = $('lbList');
+      listEl.innerHTML = `<div class="lb-row lb-head"><span>#</span><span>Player</span><span style="text-align:right">Final</span><span style="text-align:right">Time</span></div><div style="padding:14px;text-align:center;color:#c0d3c6;font-size:12px">Loading...</div>`;
+
+      if(typeof window.loadMessyLeaderboard !== 'function'){
+        listEl.innerHTML = `<div style="padding:14px;text-align:center;color:#ff9d92;font-size:11.5px">Leaderboard SDK still loading...</div>`;
+        return;
+      }
+
+      try{
+        const rows = await window.loadMessyLeaderboard(foodKey);
+        if(!rows || rows.length === 0){
+          listEl.innerHTML = `<div class="lb-row lb-head"><span>#</span><span>Player</span><span style="text-align:right">Final</span><span style="text-align:right">Time</span></div><div style="padding:16px;text-align:center;color:#c0d3c6;font-size:12px">No scores yet for ${FOODS[foodKey].name}. Be the first!</div>`;
+          return;
+        }
+        const body = rows.map((r, idx) => `
+          <div class="lb-row">
+            <span class="lb-rank">${idx + 1}</span>
+            <span class="lb-name" title="Raw ${Number(r.rawScore||0).toFixed(1)}% · ${r.bites||0} bites">${escapeHtml(r.name || 'Anon')}</span>
+            <span class="lb-score">${Number(r.finalScore||0).toFixed(1)}%</span>
+            <span class="lb-meta">${Number(r.timeSec||0).toFixed(1)}s</span>
+          </div>
+        `).join('');
+        listEl.innerHTML = `<div class="lb-row lb-head"><span>#</span><span>Player</span><span style="text-align:right">Final</span><span style="text-align:right">Time</span></div>` + body;
+      }catch(err){
+        const msg = (err && err.message && err.message.includes('index'))
+          ? 'Firestore index needed. Open DevTools Console to click the index link.'
+          : 'Could not load leaderboard right now.';
+        listEl.innerHTML = `<div style="padding:14px;text-align:center;color:#ff9d92;font-size:11.5px">${escapeHtml(msg)}</div>`;
+      }
+    };
+
+    $('overlay').querySelectorAll('.lb-tab').forEach(b => {
+      b.addEventListener('click', () => loadTab(b.dataset.lbFood));
+    });
+    $('lbBackBtn').addEventListener('click', () => {
+      if(complete && lastRunSummary) showResultOverlay();
+      else showStartOverlay();
+    });
+
+    await loadTab(activeFood);
+  }
+
   function showStartOverlay(){
     playing=false; held=false; pointer=null;
     hideChallengeToast();
@@ -1244,7 +1325,10 @@ const init = () => {
       <div class="tagline">Save the shirt: Beat the clock</div>
       <p class="objective">Drag your food to the mouth for an <b>auto-bite</b> (aim dead centre for bigger bites!). Move smoothly to stop crumbs, dodge bugs &amp; swooping birds, and finish <b>under 50s</b> for up to <b>30% off</b> your shirt score (scaling down to 30s)!</p>
       <div class="food-grid">${cards}</div>
-      <div class="btn-row"><button id="startBtn">START EATING ${cfg.name.toUpperCase()}</button></div>
+      <div class="btn-row">
+        <button id="startBtn">START EATING ${cfg.name.toUpperCase()}</button>
+        <button type="button" id="startLbBtn" class="btn-alt">LEADERBOARD</button>
+      </div>
     </div>`;
 
     $('overlay').querySelectorAll('.food-card').forEach(btn=>{
@@ -1256,6 +1340,7 @@ const init = () => {
       });
     });
     $('startBtn').addEventListener('click', startGame);
+    $('startLbBtn').addEventListener('click', () => openLeaderboardModal(selectedFoodId));
     updateUI();
     drawScene(performance.now()/1000);
   }
@@ -1265,11 +1350,19 @@ const init = () => {
     const rawScore = coverage();
     const bonusRate = Math.min(0.30, Math.max(0, (50 - elapsedTime) / 20 * 0.30));
     const bonusPctInt = Math.round(bonusRate * 100);
-    const finalScore = Math.max(0, rawScore * (1 - bonusRate));
+    const finalScore = Number(Math.max(0, rawScore * (1 - bonusRate)).toFixed(1));
     const savedPoints = rawScore - finalScore;
     const bonusDisplay = bonusRate > 0
       ? `${bonusPctInt}% off (-${savedPoints.toFixed(1)} pts)`
       : `0% off (≥50s)`;
+
+    lastRunSummary = {
+      food: selectedFoodId,
+      rawScore: Number(rawScore.toFixed(1)),
+      timeSec: Number(elapsedTime.toFixed(1)),
+      finalScore,
+      bites: totalBites
+    };
 
     const rating = finalScore<5 ? 'Spotless legend! Hardly a crumb wasted.' : finalScore<15 ? 'Brilliant effort! Respectably clean shirt.' : finalScore<30 ? 'A few messy battle scars from the gauntlet!' : `The ${cfg.birdName.toLowerCase()}s and crumbs won this round!`;
     const shareUrl = (window.location && /^https?:$/i.test(window.location.protocol))
@@ -1285,6 +1378,7 @@ const init = () => {
     if(shareUrl) shareLines.push(shareUrl);
     const shareText = shareLines.join('\n');
     const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+    const savedName = (()=>{ try{ return localStorage.getItem('messyManName') || ''; }catch(_){ return ''; } })();
 
     $('overlay').innerHTML=`<div class="dialog">
       <div class="emoji">🏆</div>
@@ -1292,12 +1386,20 @@ const init = () => {
       <div class="result-grid">
         <div class="result-box" style="grid-column:span 2;border-color:#f0c98e;background:#243b2f">
           <small>FINAL SCORE (WITH TIME BONUS)</small>
-          <strong style="font-size:26px;color:#fff8e8">${finalScore.toFixed(1)}%</strong>
+          <strong style="font-size:24px;color:#fff8e8">${finalScore.toFixed(1)}%</strong>
         </div>
         <div class="result-box"><small>RAW SHIRT COVERED</small><strong>${rawScore.toFixed(1)}%</strong></div>
-        <div class="result-box"><small>SPEED BONUS</small><strong style="font-size:12px;color:#81d29b">${bonusDisplay}</strong></div>
-        <div class="result-box"><small>TIME</small><strong style="font-size:14px">${elapsedTime.toFixed(1)}s</strong></div>
-        <div class="result-box"><small>TOTAL BITES</small><strong style="font-size:14px">${totalBites}</strong></div>
+        <div class="result-box"><small>SPEED BONUS</small><strong style="font-size:11.5px;color:#81d29b">${bonusDisplay}</strong></div>
+        <div class="result-box"><small>TIME</small><strong style="font-size:13.5px">${elapsedTime.toFixed(1)}s</strong></div>
+        <div class="result-box"><small>TOTAL BITES</small><strong style="font-size:13.5px">${totalBites}</strong></div>
+      </div>
+      <div class="share-box">
+        <div class="share-label">Submit to Online Leaderboard</div>
+        <div class="lb-submit-row">
+          <input type="text" id="lbNameInput" class="lb-input" maxlength="18" placeholder="Your nickname" value="${escapeHtml(savedName)}">
+          <button type="button" id="submitScoreBtn" ${scoreSubmittedForRun?'disabled':''}>${scoreSubmittedForRun?'SAVED':'SUBMIT'}</button>
+        </div>
+        <div class="share-status" id="lbSubmitStatus">${scoreSubmittedForRun?'Score saved!':''}</div>
       </div>
       <div class="share-box">
         <div class="share-label">Share Final Score</div>
@@ -1311,7 +1413,8 @@ const init = () => {
       <p class="objective">${rating}</p>
       <div class="btn-row">
         <button id="againBtn">PLAY AGAIN</button>
-        <button id="changeFoodBtn" class="btn-alt">CHOOSE FOOD</button>
+        <button type="button" id="resultLbBtn" class="btn-alt">LEADERBOARD</button>
+        <button id="changeFoodBtn" class="btn-alt">FOODS</button>
       </div>
     </div>`;
 
@@ -1321,6 +1424,46 @@ const init = () => {
       el.style.color = isError ? '#ff9d92' : '#81d29b';
       el.textContent = msg;
     };
+
+    const setLbStatus = (msg, isError=false) => {
+      const el = $('lbSubmitStatus');
+      if(!el) return;
+      el.style.color = isError ? '#ff9d92' : '#81d29b';
+      el.textContent = msg;
+    };
+
+    $('submitScoreBtn').addEventListener('click', async () => {
+      if(scoreSubmittedForRun) return;
+      const name = ($('lbNameInput').value || '').trim();
+      if(!name){
+        setLbStatus('Enter a nickname (1–18 chars).', true);
+        return;
+      }
+      try{ localStorage.setItem('messyManName', name); }catch(_){}
+      if(typeof window.submitMessyScore !== 'function'){
+        setLbStatus('Leaderboard SDK not ready yet.', true);
+        return;
+      }
+      const btn = $('submitScoreBtn');
+      btn.disabled = true;
+      setLbStatus('Saving...');
+      try{
+        await window.submitMessyScore({
+          name,
+          food: lastRunSummary.food,
+          rawScore: lastRunSummary.rawScore,
+          timeSec: Math.max(5, lastRunSummary.timeSec),
+          finalScore: lastRunSummary.finalScore,
+          bites: lastRunSummary.bites
+        });
+        scoreSubmittedForRun = true;
+        btn.textContent = 'SAVED';
+        setLbStatus('Score saved!');
+      }catch(err){
+        btn.disabled = false;
+        setLbStatus('Could not save score. Check rules/connection.', true);
+      }
+    });
 
     const copyFallback = (text) => {
       try{
@@ -1373,6 +1516,7 @@ const init = () => {
     }
 
     $('againBtn').addEventListener('click', startGame);
+    $('resultLbBtn').addEventListener('click', () => openLeaderboardModal(selectedFoodId));
     $('changeFoodBtn').addEventListener('click', showStartOverlay);
   }
 
@@ -1381,7 +1525,7 @@ const init = () => {
     level=0; playing=true; complete=false; eaten=0; totalBites=0; dipped=false; held=false;
     stains=[]; hazards=[]; particles=[]; popups=[]; pointer=null; px=plate.x; py=plate.y-8;
     crumbMeter=0; lastMoveTime=0; hitCooldown=0; shakeTime=0; flashTime=0; chewTime=0;
-    elapsedTime=0; mouth.x=baseMouth.x;
+    elapsedTime=0; mouth.x=baseMouth.x; lastRunSummary=null; scoreSubmittedForRun=false;
     stallTimer=0; bestProgressY=plate.y; warningActive=false; spawnTimer=0.6;
     sneezeState='idle'; sneezeTimer=nextSneezeDelay(); sneezeDuration=0; sneezePenalty=0;
     $('overlay').style.display='none';
@@ -1518,6 +1662,67 @@ if(document.readyState === 'loading'){
   init();
 }
 })();
+</script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    query,
+    where,
+    orderBy,
+    limit,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAFDvb6OdXDKJj0g3rmN3iltqrSUE4YSo0",
+    authDomain: "messy-man.firebaseapp.com",
+    projectId: "messy-man",
+    storageBucket: "messy-man.firebasestorage.app",
+    messagingSenderId: "5810745410",
+    appId: "1:5810745410:web:de07e0c15e0a805d77bddb"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.submitMessyScore = async function submitMessyScore(entry){
+    const name = String(entry.name || '').trim().slice(0, 18);
+    const food = String(entry.food || '');
+    const rawScore = Number(entry.rawScore);
+    const timeSec = Math.max(5, Number(entry.timeSec));
+    const finalScore = Math.max(0, Math.min(100, Number(entry.finalScore)));
+    const bites = Math.max(0, Math.round(Number(entry.bites) || 0));
+
+    if(!name || !['icecream','burger','pasty','tacos'].includes(food)){
+      throw new Error('Invalid score payload');
+    }
+
+    await addDoc(collection(db, 'scores'), {
+      name,
+      food,
+      rawScore,
+      timeSec,
+      finalScore,
+      bites,
+      createdAt: serverTimestamp()
+    });
+  };
+
+  window.loadMessyLeaderboard = async function loadMessyLeaderboard(food){
+    const q = query(
+      collection(db, 'scores'),
+      where('food', '==', food),
+      orderBy('finalScore', 'asc'),
+      orderBy('timeSec', 'asc'),
+      limit(10)
+    );
+    const snap = await getDocs(q);
+    return snap.docs.map(d => d.data());
+  };
 </script>
 </body>
 </html>
