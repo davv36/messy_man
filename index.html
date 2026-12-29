@@ -150,9 +150,9 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .btn-row button{flex:1;font-size:12.5px;padding:8px 10px;min-height:36px}
 
 /* Result screen, share box & leaderboard submit */
-.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0 7px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0 8px}
 .result-box{
-  background:#1f3228;border:1px solid #526d5b;border-radius:9px;padding:5px;
+  background:#1f3228;border:1px solid #526d5b;border-radius:9px;padding:6px 5px;
 }
 .result-box small{
   display:block;font-size:8px;letter-spacing:.7px;color:#b8c9be;font-weight:800;
@@ -178,14 +178,12 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .share-status{
   font-size:10px;font-weight:800;color:#81d29b;min-height:13px;text-align:center;
 }
-.lb-submit-row{display:flex;gap:6px;align-items:center}
 .lb-input{
-  flex:1;min-width:0;height:34px;border-radius:8px;
+  flex:1;min-width:0;height:36px;border-radius:8px;
   border:1px solid #5a7a68;background:#16251e;color:#fff8e8;
-  padding:0 9px;font-size:12px;font-weight:700;outline:none;
+  padding:0 10px;font-size:13px;font-weight:700;outline:none;
 }
 .lb-input:focus{border-color:var(--gold)}
-.lb-submit-row button{min-height:34px;padding:5px 11px;font-size:11px;border-radius:8px;flex:none}
 .lb-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:7px}
 .lb-tab{
   min-height:30px;padding:4px;font-size:10.5px;border-radius:8px;
@@ -722,7 +720,7 @@ const init = () => {
       roundRect(438,32,182,126,10,'#7b5334');
       roundRect(446,40,166,110,6,'#28362f');
       txt('THE CORNISH CAFÉ',529,63,13,'#f0c98e','center',900);
-      ctx.strokeStyle='#537061'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(462,72); ctx.moveTo(596,72); ctx.stroke();
+      ctx.strokeStyle='#537061'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(462,72); ctx.lineTo(596,72); ctx.stroke();
       txt('TODAY’S SPECIAL',529,92,10,'#cfe2d6','center',700);
       txt('STEAK & ALE',529,113,15,'#fff','center',900);
       txt('HAND-CRIMPED',529,131,11,'#eab36c','center',800);
@@ -1300,7 +1298,7 @@ const init = () => {
       b.addEventListener('click', () => loadTab(b.dataset.lbFood));
     });
     $('lbBackBtn').addEventListener('click', () => {
-      if(complete && lastRunSummary) showResultOverlay();
+      if(complete && lastRunSummary) showResultOverlay(true);
       else showStartOverlay();
     });
 
@@ -1345,7 +1343,7 @@ const init = () => {
     drawScene(performance.now()/1000);
   }
 
-  function showResultOverlay(){
+  function showResultOverlay(skipPrompt = false){
     $('overlay').style.display='flex';
     const rawScore = coverage();
     const bonusRate = Math.min(0.30, Math.max(0, (50 - elapsedTime) / 20 * 0.30));
@@ -1364,6 +1362,85 @@ const init = () => {
       bites: totalBites
     };
 
+    const savedName = (()=>{ try{ return localStorage.getItem('messyManName') || ''; }catch(_){ return ''; } })();
+
+    // Step 1: Dedicated "Add to Leaderboard?" screen before Play Again / Share / View Leaderboard
+    if(!skipPrompt && !scoreSubmittedForRun){
+      $('overlay').innerHTML=`<div class="dialog">
+        <div class="emoji">🏅</div>
+        <h2>${cfg.name} Complete!</h2>
+        <div class="tagline">Add your score to the leaderboard?</div>
+        <div class="result-grid" style="margin:8px 0 10px">
+          <div class="result-box" style="grid-column:span 2;border-color:#f0c98e;background:#243b2f">
+            <small>FINAL SCORE (WITH TIME BONUS)</small>
+            <strong style="font-size:28px;color:#fff8e8">${finalScore.toFixed(1)}%</strong>
+          </div>
+          <div class="result-box"><small>TIME</small><strong style="font-size:14px">${elapsedTime.toFixed(1)}s</strong></div>
+          <div class="result-box"><small>SPEED BONUS</small><strong style="font-size:11.5px;color:#81d29b">${bonusDisplay}</strong></div>
+        </div>
+        <div class="share-box" style="margin-bottom:8px">
+          <div class="share-label">Your Nickname</div>
+          <input type="text" id="lbPromptNameInput" class="lb-input" maxlength="18" placeholder="Enter nickname (1–18 chars)" value="${escapeHtml(savedName)}" style="width:100%">
+          <div class="share-status" id="lbPromptStatus"></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="lbPromptSubmitBtn">SUBMIT SCORE</button>
+          <button type="button" id="lbPromptSkipBtn" class="btn-alt">SKIP</button>
+        </div>
+      </div>`;
+
+      const setPromptStatus = (msg, isError=false) => {
+        const el = $('lbPromptStatus');
+        if(!el) return;
+        el.style.color = isError ? '#ff9d92' : '#81d29b';
+        el.textContent = msg;
+      };
+
+      const nameInput = $('lbPromptNameInput');
+      setTimeout(() => { try{ nameInput.focus(); }catch(_){} }, 50);
+
+      $('lbPromptSkipBtn').addEventListener('click', () => {
+        showResultOverlay(true);
+      });
+
+      $('lbPromptSubmitBtn').addEventListener('click', async () => {
+        const name = (nameInput.value || '').trim();
+        if(!name){
+          setPromptStatus('Enter a nickname (1–18 chars) or tap Skip.', true);
+          return;
+        }
+        try{ localStorage.setItem('messyManName', name); }catch(_){}
+        if(typeof window.submitMessyScore !== 'function'){
+          setPromptStatus('Leaderboard SDK not ready yet. Try again or Skip.', true);
+          return;
+        }
+        const btn = $('lbPromptSubmitBtn');
+        const skipBtn = $('lbPromptSkipBtn');
+        btn.disabled = true;
+        skipBtn.disabled = true;
+        setPromptStatus('Saving to leaderboard...');
+        try{
+          await window.submitMessyScore({
+            name,
+            food: lastRunSummary.food,
+            rawScore: lastRunSummary.rawScore,
+            timeSec: Math.max(5, lastRunSummary.timeSec),
+            finalScore: lastRunSummary.finalScore,
+            bites: lastRunSummary.bites
+          });
+          scoreSubmittedForRun = true;
+          showResultOverlay(true);
+        }catch(err){
+          btn.disabled = false;
+          skipBtn.disabled = false;
+          setPromptStatus('Could not save score. Check connection or tap Skip.', true);
+        }
+      });
+
+      return;
+    }
+
+    // Step 2: Summary screen (minus the leaderboard entry box)
     const rating = finalScore<5 ? 'Spotless legend! Hardly a crumb wasted.' : finalScore<15 ? 'Brilliant effort! Respectably clean shirt.' : finalScore<30 ? 'A few messy battle scars from the gauntlet!' : `The ${cfg.birdName.toLowerCase()}s and crumbs won this round!`;
     const shareUrl = (window.location && /^https?:$/i.test(window.location.protocol))
       ? window.location.href
@@ -1378,7 +1455,6 @@ const init = () => {
     if(shareUrl) shareLines.push(shareUrl);
     const shareText = shareLines.join('\n');
     const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
-    const savedName = (()=>{ try{ return localStorage.getItem('messyManName') || ''; }catch(_){ return ''; } })();
 
     $('overlay').innerHTML=`<div class="dialog">
       <div class="emoji">🏆</div>
@@ -1386,20 +1462,12 @@ const init = () => {
       <div class="result-grid">
         <div class="result-box" style="grid-column:span 2;border-color:#f0c98e;background:#243b2f">
           <small>FINAL SCORE (WITH TIME BONUS)</small>
-          <strong style="font-size:24px;color:#fff8e8">${finalScore.toFixed(1)}%</strong>
+          <strong style="font-size:26px;color:#fff8e8">${finalScore.toFixed(1)}%</strong>
         </div>
         <div class="result-box"><small>RAW SHIRT COVERED</small><strong>${rawScore.toFixed(1)}%</strong></div>
-        <div class="result-box"><small>SPEED BONUS</small><strong style="font-size:11.5px;color:#81d29b">${bonusDisplay}</strong></div>
-        <div class="result-box"><small>TIME</small><strong style="font-size:13.5px">${elapsedTime.toFixed(1)}s</strong></div>
-        <div class="result-box"><small>TOTAL BITES</small><strong style="font-size:13.5px">${totalBites}</strong></div>
-      </div>
-      <div class="share-box">
-        <div class="share-label">Submit to Online Leaderboard</div>
-        <div class="lb-submit-row">
-          <input type="text" id="lbNameInput" class="lb-input" maxlength="18" placeholder="Your nickname" value="${escapeHtml(savedName)}">
-          <button type="button" id="submitScoreBtn" ${scoreSubmittedForRun?'disabled':''}>${scoreSubmittedForRun?'SAVED':'SUBMIT'}</button>
-        </div>
-        <div class="share-status" id="lbSubmitStatus">${scoreSubmittedForRun?'Score saved!':''}</div>
+        <div class="result-box"><small>SPEED BONUS</small><strong style="font-size:12px;color:#81d29b">${bonusDisplay}</strong></div>
+        <div class="result-box"><small>TIME</small><strong style="font-size:14px">${elapsedTime.toFixed(1)}s</strong></div>
+        <div class="result-box"><small>TOTAL BITES</small><strong style="font-size:14px">${totalBites}</strong></div>
       </div>
       <div class="share-box">
         <div class="share-label">Share Final Score</div>
@@ -1414,7 +1482,7 @@ const init = () => {
       <div class="btn-row">
         <button id="againBtn">PLAY AGAIN</button>
         <button type="button" id="resultLbBtn" class="btn-alt">LEADERBOARD</button>
-        <button id="changeFoodBtn" class="btn-alt">FOODS</button>
+        <button id="changeFoodBtn" class="btn-alt">CHOOSE FOOD</button>
       </div>
     </div>`;
 
@@ -1424,46 +1492,6 @@ const init = () => {
       el.style.color = isError ? '#ff9d92' : '#81d29b';
       el.textContent = msg;
     };
-
-    const setLbStatus = (msg, isError=false) => {
-      const el = $('lbSubmitStatus');
-      if(!el) return;
-      el.style.color = isError ? '#ff9d92' : '#81d29b';
-      el.textContent = msg;
-    };
-
-    $('submitScoreBtn').addEventListener('click', async () => {
-      if(scoreSubmittedForRun) return;
-      const name = ($('lbNameInput').value || '').trim();
-      if(!name){
-        setLbStatus('Enter a nickname (1–18 chars).', true);
-        return;
-      }
-      try{ localStorage.setItem('messyManName', name); }catch(_){}
-      if(typeof window.submitMessyScore !== 'function'){
-        setLbStatus('Leaderboard SDK not ready yet.', true);
-        return;
-      }
-      const btn = $('submitScoreBtn');
-      btn.disabled = true;
-      setLbStatus('Saving...');
-      try{
-        await window.submitMessyScore({
-          name,
-          food: lastRunSummary.food,
-          rawScore: lastRunSummary.rawScore,
-          timeSec: Math.max(5, lastRunSummary.timeSec),
-          finalScore: lastRunSummary.finalScore,
-          bites: lastRunSummary.bites
-        });
-        scoreSubmittedForRun = true;
-        btn.textContent = 'SAVED';
-        setLbStatus('Score saved!');
-      }catch(err){
-        btn.disabled = false;
-        setLbStatus('Could not save score. Check rules/connection.', true);
-      }
-    });
 
     const copyFallback = (text) => {
       try{
