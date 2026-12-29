@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e3128">
-<title>Messy Man — Save the shirt: Beat the clock (v2.1)</title>
+<title>Messy Man — Save the shirt: Beat the clock (v2.2)</title>
 <style>
 :root{
   color-scheme:dark;
@@ -43,6 +43,7 @@ h1{
 }
 .brand-icon{font-size:24px}
 
+/* 5 compact stat boxes */
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;flex:none}
 .stat{
   background:var(--panel);border:1px solid var(--border);
@@ -99,6 +100,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
   min-height:14px;margin-top:4px;font-weight:700;
 }
 
+/* Non-scrolling overlay */
 #overlay{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   background:#101f18d8;padding:10px;z-index:10;
@@ -120,14 +122,24 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
   font-size:10.5px;line-height:1.32;color:#e8f1e6;margin:0 0 8px;
   background:#1f3228;border:1px solid #486353;border-radius:9px;padding:6px 8px;
 }
-.basics-list{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px;text-align:left}
+
+/* First-page basics list */
+.basics-list{
+  display:flex;flex-direction:column;gap:6px;margin:4px 0 10px;text-align:left;
+}
 .basics-item{
   display:flex;align-items:flex-start;gap:9px;
-  background:#1f3228;border:1px solid #486353;border-radius:10px;padding:8px 10px;
+  background:#1f3228;border:1px solid #486353;border-radius:10px;
+  padding:8px 10px;
 }
 .basics-icon{font-size:19px;line-height:1.1;flex:none;margin-top:1px}
-.basics-text strong{display:block;font-size:11.5px;color:#ffecc9;font-weight:850;margin-bottom:1px}
-.basics-text span{display:block;font-size:10.5px;color:#d7e5db;line-height:1.3}
+.basics-text strong{
+  display:block;font-size:11.5px;color:#ffecc9;font-weight:850;margin-bottom:1px;
+}
+.basics-text span{
+  display:block;font-size:10.5px;color:#d7e5db;line-height:1.3;
+}
+
 .food-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;text-align:left}
 .food-card{
   background:#21352b;border:2px solid #496656;border-radius:10px;
@@ -155,6 +167,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .btn-row{display:flex;gap:7px;flex:none;margin-top:4px}
 .btn-row button{flex:1;font-size:12.5px;padding:8px 10px;min-height:36px}
 
+/* Result screen, share box & leaderboard submit */
 .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0 8px}
 .result-box{
   background:#1f3228;border:1px solid #526d5b;border-radius:9px;padding:6px 5px;
@@ -180,7 +193,9 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 }
 .btn-whatsapp{background:#25d366;color:#0f2818;box-shadow:0 3px 0 #188c43}
 .btn-native{background:#81d29b;color:#143020;box-shadow:0 3px 0 #478a5d}
-.share-status{font-size:10px;font-weight:800;color:#81d29b;min-height:13px;text-align:center}
+.share-status{
+  font-size:10px;font-weight:800;color:#81d29b;min-height:13px;text-align:center;
+}
 .lb-input{
   flex:1;min-width:0;height:36px;border-radius:8px;
   border:1px solid #5a7a68;background:#16251e;color:#fff8e8;
@@ -209,6 +224,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .lb-meta{color:#c0d3c6;font-size:10px;text-align:right;font-variant-numeric:tabular-nums}
 #hint{font-size:8.5px;color:#b8c9be;text-align:center;flex:none;padding-bottom:1px}
 
+/* Floating translucent challenge pop-up banner */
 #challengeToast{
   position:absolute;left:50%;top:46%;
   transform:translate(-50%,-50%) scale(0.7);
@@ -230,13 +246,31 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
   font-size:12px;font-weight:700;line-height:1.3;
   color:#d9ebd8;margin-top:5px;
 }
-#challengeToast.show{animation:challengePop 1.9s cubic-bezier(.2,.9,.25,1) forwards}
+#challengeToast.show{
+  animation:challengePop 1.9s cubic-bezier(.2,.9,.25,1) forwards;
+}
 @keyframes challengePop{
   0%{opacity:0;transform:translate(-50%,-50%) scale(0.72);}
   10.5%{opacity:1;transform:translate(-50%,-50%) scale(1.04);}
   14%{opacity:1;transform:translate(-50%,-50%) scale(1);}
   84%{opacity:1;transform:translate(-50%,-50%) scale(1);}
   100%{opacity:0;transform:translate(-50%,-62%) scale(0.95);}
+}
+
+@media(max-height:660px){
+  header{height:34px}h1{font-size:15px}.stat{padding:3px 1px}.stat strong{font-size:11.5px}
+  #panel{padding:5px 8px}.actions{margin-top:4px}button,#autoStatus{min-height:32px;padding:5px 8px}#hint{display:none}
+  #overlay{padding:6px}.dialog{padding:8px 10px;border-radius:14px}
+  .dialog .emoji{font-size:20px}.dialog h2{font-size:15px;margin-bottom:2px}.dialog .tagline{font-size:9px;margin-bottom:4px}
+  .dialog p.objective{font-size:9.5px;padding:4px 6px;margin-bottom:5px}
+  .basics-list{gap:4px;margin:2px 0 6px}
+  .basics-item{padding:5px 8px;gap:7px}
+  .basics-icon{font-size:16px}
+  .basics-text strong{font-size:10.5px}
+  .basics-text span{font-size:9.5px}
+  .food-grid{gap:4px;margin-bottom:5px}.food-card{padding:4px 6px}
+  .food-card .f-emoji{font-size:16px}.food-card strong{font-size:11px}.food-card small{display:none}
+  .btn-row button{min-height:32px;padding:6px 8px;font-size:11.5px}
 }
 </style>
 </head>
@@ -305,27 +339,126 @@ const init = () => {
   const W = 640, H = 900;
 
   const FOODS = {
-    icecream: { id:'icecream', name:'Ice Cream', difficulty:'Easy', badge:'easy', emoji:'🍦', venue:'Ice Cream Parlour', brandIcon:'🍦🎀', dipLabel:'SPRINKLES', dipColor:'#ff74b1', birdName:'Seagull', birdType:'seagull', birdCall:'SQUAWK!', shirtLabel:'HAWAIIAN SHIRT', crumbColor:'#f79cc1', crumbHi:'#ffd9e8', stainColor:'#e885b2', stainHi:'#ffd1e6', speedThreshold:0.65, speedMult:0.85, distChance:0.025, spawnBase:2.6, spawnStep:0.20, stallTime:3.2, birdSpeed:360, sneezeMin:7.5, sneezeMax:9.0, sneezeWindup:2.0, maxBite:14, minBite:4, hazards:['fly','napkin'], lateHazards:['fly','napkin','steam','bird'], stages:[{name:'1. The lift',milestone:20,desc:'Lift the cone smoothly to your mouth for 20% eaten.'},{name:'2. Dip it!',milestone:35,desc:'Dip into the rainbow sprinkles first, then eat to 35%.'},{name:'3. Wobbling head',milestone:55,desc:'The head sways side to side! Time your bite to 55%.'},{name:'4. Extra melty',milestone:75,desc:'Extra melty & fragile! Climb slowly to 75%.'},{name:'5. Final Crumble & Sneeze',milestone:100,desc:'Half speed threshold & watch for repeated sneezes!'}] },
-    burger: { id:'burger', name:'Burger', difficulty:'Medium', badge:'medium', emoji:'🍔', venue:'American Diner', brandIcon:'🍔🥤', dipLabel:'KETCHUP', dipColor:'#d13024', birdName:'Pigeon', birdType:'pigeon', birdCall:'COO!', shirtLabel:'DENIM SHIRT', crumbColor:'#c9863a', crumbHi:'#f2ca7d', stainColor:'#9c5a27', stainHi:'#e0954f', speedThreshold:0.52, speedMult:1.25, distChance:0.045, spawnBase:2.1, spawnStep:0.22, stallTime:2.1, birdSpeed:440, sneezeMin:5.5, sneezeMax:6.8, sneezeWindup:1.7, maxBite:14, minBite:4, hazards:['fly','napkin','steam'], lateHazards:['fly','wasp','steam','bird'], stages:[{name:'1. The lift',milestone:20,desc:'Lift the burger up to the mouth to reach 20% eaten.'},{name:'2. Dip it!',milestone:35,desc:'Dip in the ketchup bowl first, then eat to 35%.'},{name:'3. Wobbling head',milestone:55,desc:'The head sways side to side! Time your bite to 55%.'},{name:'4. Extra flaky',milestone:75,desc:'Watch for erratic wasps & swooping pigeons to 75%.'},{name:'5. Final Crumble & Sneeze',milestone:100,desc:'Half speed threshold & watch for repeated sneezes!'}] },
-    pasty: { id:'pasty', name:'Pasty', difficulty:'Hard', badge:'hard', emoji:'🥟', venue:'The Cornish Café', brandIcon:'🥟☕', dipLabel:'KETCHUP', dipColor:'#cc3024', birdName:'Seagull', birdType:'seagull', birdCall:'SQUAWK!', shirtLabel:'WHITE T-SHIRT', crumbColor:'#c68642', crumbHi:'#f3ca82', stainColor:'#a76c34', stainHi:'#d8a35c', speedThreshold:0.43, speedMult:1.65, distChance:0.07, spawnBase:1.8, spawnStep:0.23, stallTime:1.8, birdSpeed:510, sneezeMin:3.8, sneezeMax:4.8, sneezeWindup:1.4, maxBite:14, minBite:4, hazards:['fly','napkin','steam','bird'], lateHazards:['fly','wasp','steam','napkin','bird'], stages:[{name:'1. The lift',milestone:20,desc:'Dodge buzzing flies and lift the pasty to 20% eaten.'},{name:'2. Dip it!',milestone:35,desc:'Dip into the ketchup bowl first, then eat to 35%.'},{name:'3. Wobbling head',milestone:55,desc:'The head sways side to side! Time your bite to 55%.'},{name:'4. Extra flaky',milestone:75,desc:'Extra flaky pasty! Erratic wasps & napkins await to 75%.'},{name:'5. Final Crumble & Sneeze',milestone:100,desc:'Half speed threshold & watch for repeated sneezes!'}] },
-    tacos: { id:'tacos', name:'Tacos', difficulty:'Extreme', badge:'extreme', emoji:'🌮', venue:'Mexican Food Truck', brandIcon:'🌮🌶️', dipLabel:'HOT SAUCE', dipColor:'#d92e20', birdName:'Quetzal', birdType:'quetzal', birdCall:'CAW!', shirtLabel:'SMART WHITE SHIRT', crumbColor:'#d9a236', crumbHi:'#ffe17a', stainColor:'#b84c28', stainHi:'#f09a43', speedThreshold:0.35, speedMult:2.25, distChance:0.11, spawnBase:1.35, spawnStep:0.18, stallTime:1.35, birdSpeed:600, sneezeMin:2.2, sneezeMax:3.2, sneezeWindup:1.1, maxBite:14, minBite:4, hazards:['fly','wasp','steam','napkin','bird'], lateHazards:['wasp','bird','fly','steam','napkin'], stages:[{name:'1. The lift',milestone:20,desc:'Taco shells shatter fast! Dodge bugs to reach 20%.'},{name:'2. Dip it!',milestone:35,desc:'Dip into the hot sauce bowl first, then eat to 35%.'},{name:'3. Wobbling head',milestone:55,desc:'The head sways! Watch for the swooping quetzal to 55%.'},{name:'4. Extra flaky',milestone:75,desc:'Maximum hazard density! Dodge erratic wasps to 75%.'},{name:'5. Final Crumble & Sneeze',milestone:100,desc:'Half speed threshold & watch for repeated sneezes!'}] }
+    icecream: {
+      id:'icecream', name:'Ice Cream', difficulty:'Easy', badge:'easy', emoji:'🍦',
+      venue:'Ice Cream Parlour', brandIcon:'🍦🎀',
+      dipLabel:'SPRINKLES', dipColor:'#ff74b1',
+      birdName:'Seagull', birdType:'seagull', birdCall:'SQUAWK!',
+      shirtLabel:'HAWAIIAN SHIRT',
+      crumbColor:'#f79cc1', crumbHi:'#ffd9e8', stainColor:'#e885b2', stainHi:'#ffd1e6',
+      speedThreshold:0.65, speedMult:0.85, distChance:0.025,
+      spawnBase:2.6, spawnStep:0.20, stallTime:3.2, birdSpeed:360,
+      sneezeMin:7.5, sneezeMax:9.0, sneezeWindup:2.0,
+      maxBite:14, minBite:4,
+      hazards:['fly','napkin'], lateHazards:['fly','napkin','steam','bird'],
+      stages:[
+        {name:'1. The lift',milestone:20,desc:'Lift the cone smoothly to your mouth for 20% eaten.'},
+        {name:'2. Dip it!',milestone:35,desc:'Dip into the rainbow sprinkles first, then eat to 35%.'},
+        {name:'3. Wobbling head',milestone:55,desc:'The head sways side to side! Time your bite to 55%.'},
+        {name:'4. Extra melty',milestone:75,desc:'Extra melty & fragile! Climb slowly to 75%.'},
+        {name:'5. Final Crumble & Sneeze',milestone:100,desc:'Half speed threshold & watch for repeated sneezes!'}
+      ]
+    },
+    burger: {
+      id:'burger', name:'Burger', difficulty:'Medium', badge:'medium', emoji:'🍔',
+      venue:'American Diner', brandIcon:'🍔🥤',
+      dipLabel:'KETCHUP', dipColor:'#d13024',
+      birdName:'Pigeon', birdType:'pigeon', birdCall:'COO!',
+      shirtLabel:'DENIM SHIRT',
+      crumbColor:'#c9863a', crumbHi:'#f2ca7d', stainColor:'#9c5a27', stainHi:'#e0954f',
+      speedThreshold:0.52, speedMult:1.25, distChance:0.045,
+      spawnBase:2.1, spawnStep:0.22, stallTime:2.1, birdSpeed:440,
+      sneezeMin:5.5, sneezeMax:6.8, sneezeWindup:1.7,
+      maxBite:14, minBite:4,
+      hazards:['fly','napkin','steam'], lateHazards:['fly','wasp','steam','bird'],
+      stages:[
+        {name:'1. The lift',milestone:20,desc:'Lift the burger up to the mouth to reach 20% eaten.'},
+        {name:'2. Dip it!',milestone:35,desc:'Dip in the ketchup bowl first, then eat to 35%.'},
+        {name:'3. Wobbling head',milestone:55,desc:'The head sways side to side! Time your bite to 55%.'},
+        {name:'4. Extra flaky',milestone:75,desc:'Watch for erratic wasps & swooping pigeons to 75%.'},
+        {name:'5. Final Crumble & Sneeze',milestone:100,desc:'Half speed threshold & watch for repeated sneezes!'}
+      ]
+    },
+    pasty: {
+      id:'pasty', name:'Pasty', difficulty:'Hard', badge:'hard', emoji:'🥟',
+      venue:'The Cornish Café', brandIcon:'🥟☕',
+      dipLabel:'KETCHUP', dipColor:'#cc3024',
+      birdName:'Seagull', birdType:'seagull', birdCall:'SQUAWK!',
+      shirtLabel:'WHITE T-SHIRT',
+      crumbColor:'#c68642', crumbHi:'#f3ca82', stainColor:'#a76c34', stainHi:'#d8a35c',
+      speedThreshold:0.43, speedMult:1.65, distChance:0.07,
+      spawnBase:1.8, spawnStep:0.23, stallTime:1.8, birdSpeed:510,
+      sneezeMin:3.8, sneezeMax:4.8, sneezeWindup:1.4,
+      maxBite:14, minBite:4,
+      hazards:['fly','napkin','steam','bird'], lateHazards:['fly','wasp','steam','napkin','bird'],
+      stages:[
+        {name:'1. The lift',milestone:20,desc:'Dodge buzzing flies and lift the pasty to 20% eaten.'},
+        {name:'2. Dip it!',milestone:35,desc:'Dip into the ketchup bowl first, then eat to 35%.'},
+        {name:'3. Wobbling head',milestone:55,desc:'The head sways side to side! Time your bite to 55%.'},
+        {name:'4. Extra flaky',milestone:75,desc:'Extra flaky pasty! Erratic wasps & napkins await to 75%.'},
+        {name:'5. Final Crumble & Sneeze',milestone:100,desc:'Half speed threshold & watch for repeated sneezes!'}
+      ]
+    },
+    tacos: {
+      id:'tacos', name:'Tacos', difficulty:'Extreme', badge:'extreme', emoji:'🌮',
+      venue:'Mexican Food Truck', brandIcon:'🌮🌶️',
+      dipLabel:'HOT SAUCE', dipColor:'#d92e20',
+      birdName:'Quetzal', birdType:'quetzal', birdCall:'CAW!',
+      shirtLabel:'SMART WHITE SHIRT',
+      crumbColor:'#d9a236', crumbHi:'#ffe17a', stainColor:'#b84c28', stainHi:'#f09a43',
+      speedThreshold:0.35, speedMult:2.25, distChance:0.11,
+      spawnBase:1.35, spawnStep:0.18, stallTime:1.35, birdSpeed:600,
+      sneezeMin:2.2, sneezeMax:3.2, sneezeWindup:1.1,
+      maxBite:14, minBite:4,
+      hazards:['fly','wasp','steam','napkin','bird'], lateHazards:['wasp','bird','fly','steam','napkin'],
+      stages:[
+        {name:'1. The lift',milestone:20,desc:'Taco shells shatter fast! Dodge bugs to reach 20%.'},
+        {name:'2. Dip it!',milestone:35,desc:'Dip into the hot sauce bowl first, then eat to 35%.'},
+        {name:'3. Wobbling head',milestone:55,desc:'The head sways! Watch for the swooping quetzal to 55%.'},
+        {name:'4. Extra flaky',milestone:75,desc:'Maximum hazard density! Dodge erratic wasps to 75%.'},
+        {name:'5. Final Crumble & Sneeze',milestone:100,desc:'Half speed threshold & watch for repeated sneezes!'}
+      ]
+    }
   };
 
-  let selectedFoodId = 'pasty', cfg = FOODS[selectedFoodId];
+  let selectedFoodId = 'pasty';
+  let cfg = FOODS[selectedFoodId];
   let level = 0, playing = false, complete = false, eaten = 0, totalBites = 0, dipped = false, held = false;
   let px = 390, py = 714, pointer = null, stains = [], lastMoveTime = 0, crumbMeter = 0;
   let hitCooldown = 0, shakeTime = 0, shakeMag = 0, flashTime = 0, chewTime = 0;
-  let lastFrameTime = performance.now(), elapsedTime = 0;
-  let lastRunSummary = null, scoreSubmittedForRun = false, lastOverlayView = 'intro';
-  let hazards = [], particles = [], popups = [], steamWisps = [], spawnTimer = 0.8;
+  let lastFrameTime = performance.now();
+  let elapsedTime = 0;
+  let lastRunSummary = null;
+  let scoreSubmittedForRun = false;
+  let lastOverlayView = 'intro';
 
-  const baseMouth = {x:320, y:210}, mouth = {x:320, y:210}, plate = {x:390, y:722}, dipPos = {x:500, y:718}, BITE_RADIUS = 74;
+  let hazards = [];
+  let particles = [];
+  let popups = [];
+  let steamWisps = [];
+  let spawnTimer = 0.8;
+
+  const baseMouth = {x:320, y:210};
+  const mouth = {x:320, y:210};
+  const plate = {x:390, y:722};
+  const dipPos = {x:500, y:718};
+  const BITE_RADIUS = 74;
+
   let stallTimer = 0, bestProgressY = 720, warningActive = false;
   let sneezeState = 'idle', sneezeTimer = 3.0, sneezeDuration = 0, sneezePenalty = 0;
-  const nextSneezeDelay = () => cfg.sneezeMin + Math.random() * (cfg.sneezeMax - cfg.sneezeMin);
+  function nextSneezeDelay(){
+    return cfg.sneezeMin + Math.random() * (cfg.sneezeMax - cfg.sneezeMin);
+  }
 
   for(let i = 0; i < 14; i++){
-    steamWisps.push({ x:78+Math.random()*42, y:460-Math.random()*130, r:8+Math.random()*14, vy:18+Math.random()*22, phase:Math.random()*Math.PI*2, alpha:0.22+Math.random()*0.25 });
+    steamWisps.push({
+      x:78 + Math.random()*42,
+      y:460 - Math.random()*130,
+      r:8 + Math.random()*14,
+      vy:18 + Math.random()*22,
+      phase:Math.random()*Math.PI*2,
+      alpha:0.22 + Math.random()*0.25
+    });
   }
 
   function coverage(){
@@ -348,16 +481,28 @@ const init = () => {
     return lastRunSummary;
   }
   function setFeedback(s){ $('feedback').textContent = s; }
-  function setStatus(text, mode=''){ const el = $('autoStatus'); el.textContent = text; el.className = mode; }
-  function showChallengeToast(){
-    const toast = $('challengeToast'); if(!toast) return;
-    const st = cfg.stages[level];
-    $('toastKicker').textContent = `CHALLENGE ${level + 1} / 5`;
-    $('toastTitle').textContent = st.name.replace(/^\d+\.\s*/, '').toUpperCase() + '!';
-    $('toastDesc').textContent = st.desc;
-    toast.classList.remove('show'); void toast.offsetWidth; toast.classList.add('show');
+  function setStatus(text, mode=''){
+    const el = $('autoStatus');
+    el.textContent = text;
+    el.className = mode;
   }
-  function hideChallengeToast(){ const toast = $('challengeToast'); if(toast) toast.classList.remove('show'); }
+
+  function showChallengeToast(){
+    const toast = $('challengeToast');
+    if(!toast) return;
+    const st = cfg.stages[level];
+    const cleanTitle = st.name.replace(/^\d+\.\s*/, '');
+    $('toastKicker').textContent = `CHALLENGE ${level + 1} / 5`;
+    $('toastTitle').textContent = cleanTitle.toUpperCase() + '!';
+    $('toastDesc').textContent = st.desc;
+    toast.classList.remove('show');
+    void toast.offsetWidth;
+    toast.classList.add('show');
+  }
+  function hideChallengeToast(){
+    const toast = $('challengeToast');
+    if(toast) toast.classList.remove('show');
+  }
 
   function updateUI(){
     $('venueKicker').textContent = 'Save the shirt: Beat the clock';
@@ -370,286 +515,1341 @@ const init = () => {
     $('eatenStat').textContent = Math.round(eaten) + '%';
     $('challenge').textContent = complete ? 'Champion!' : cfg.stages[level].name;
     $('instruction').textContent = complete ? 'Final score calculated with your speed bonus.' : cfg.stages[level].desc;
-    if(!playing) setStatus('🎯 AIM FOR MOUTH CENTRE · AUTO-BITE', '');
-    else if(level===4 && sneezeState==='windup') setStatus('🤧 AH... AH... BACK AWAY!', 'danger');
-    else if(level===4 && sneezeState==='blast') setStatus('💥 ACHOO! (+1%)', 'danger');
-    else if(warningActive) setStatus(`🚨 ${cfg.birdName.toUpperCase()} INCOMING! MOVE UP!`, 'danger');
-    else if(hitCooldown>0) setStatus('💥 OUCH! CRUMB SPILL!', 'danger');
-    else if(level===1 && !dipped) setStatus(`🍅 DIP IN ${cfg.dipLabel} FIRST`, 'warn');
-    else if(held) setStatus(level===4 ? '⚠️ ULTRA FRAGILE · MOVE SLOW!' : '🎯 KEEP MOVING & AIM CENTRE', 'active');
-    else setStatus(`✋ LIFT ${cfg.name.toUpperCase()} TO AUTO-BITE`, '');
+    if(!playing){
+      setStatus('🎯 AIM FOR MOUTH CENTRE · AUTO-BITE', '');
+    } else if(level===4 && sneezeState==='windup'){
+      setStatus('🤧 AH... AH... BACK AWAY!', 'danger');
+    } else if(level===4 && sneezeState==='blast'){
+      setStatus('💥 ACHOO! (+1%)', 'danger');
+    } else if(warningActive){
+      setStatus(`🚨 ${cfg.birdName.toUpperCase()} INCOMING! MOVE UP!`, 'danger');
+    } else if(hitCooldown>0){
+      setStatus('💥 OUCH! CRUMB SPILL!', 'danger');
+    } else if(level===1 && !dipped){
+      setStatus(`🍅 DIP IN ${cfg.dipLabel} FIRST`, 'warn');
+    } else if(held){
+      setStatus(level===4 ? '⚠️ ULTRA FRAGILE · MOVE SLOW!' : '🎯 KEEP MOVING & AIM CENTRE', 'active');
+    } else {
+      setStatus(`✋ LIFT ${cfg.name.toUpperCase()} TO AUTO-BITE`, '');
+    }
   }
 
   function addStain(x,y,r,color=cfg.stainColor,hi=cfg.stainHi){
     if(complete) return;
-    x = Math.max(125, Math.min(515, x)); y = Math.max(570, Math.min(885, y));
+    x = Math.max(125, Math.min(515, x));
+    y = Math.max(570, Math.min(885, y));
     stains.push({x, y, r, area:Math.PI*r*r, color, hi});
   }
+
   function spawnCrumbParticles(x,y,count=3,color=cfg.crumbColor,isDip=false,speedScale=1){
     for(let i=0;i<count;i++){
-      const angle=Math.random()*Math.PI*2, spd=(40+Math.random()*145)*speedScale;
-      particles.push({x,y,vx:Math.cos(angle)*spd,vy:Math.sin(angle)*spd-(55+Math.random()*95),r:isDip?4+Math.random()*5:3.5+Math.random()*6.5,color:isDip?cfg.dipColor:color,hi:isDip?'#fff0f0':cfg.crumbHi,rot:Math.random()*Math.PI*2,vrot:(Math.random()-0.5)*11,gravity:480,life:0,targetY:595+Math.random()*255,stainable:true});
+      const angle = Math.random()*Math.PI*2;
+      const spd = (40 + Math.random()*145)*speedScale;
+      particles.push({
+        x, y,
+        vx:Math.cos(angle)*spd,
+        vy:Math.sin(angle)*spd - (55 + Math.random()*95),
+        r:isDip ? 4 + Math.random()*5 : 3.5 + Math.random()*6.5,
+        color:isDip ? cfg.dipColor : color,
+        hi:isDip ? '#fff0f0' : cfg.crumbHi,
+        rot:Math.random()*Math.PI*2,
+        vrot:(Math.random()-0.5)*11,
+        gravity:480,
+        life:0,
+        targetY:595 + Math.random()*255,
+        stainable:true
+      });
     }
   }
+
   function spawnSparkBurst(x,y,color='#ffe39c',count=8){
     for(let i=0;i<count;i++){
-      const a=(Math.PI*2*i/count)+Math.random()*0.4, s=90+Math.random()*115;
-      particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:4+Math.random()*4,color,hi:'#fff',rot:0,vrot:0,gravity:120,life:0,maxLife:0.35+Math.random()*0.2,stainable:false});
+      const a = (Math.PI*2*i/count) + Math.random()*0.4;
+      const s = 90 + Math.random()*115;
+      particles.push({
+        x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s,
+        r:4 + Math.random()*4, color, hi:'#fff', rot:0, vrot:0,
+        gravity:120, life:0, maxLife:0.35 + Math.random()*0.2, stainable:false
+      });
     }
   }
-  function addPopup(text,sub,x,y,color='#f0c98e',size=30){ popups.push({text,sub,x,y,color,size,life:0,duration:1.0}); }
-  function triggerShake(mag=8,dur=0.22){ shakeMag=Math.max(shakeMag,mag); shakeTime=Math.max(shakeTime,dur); }
-  function txt(t,x,y,size,color,align='center',weight=800){ ctx.font=`${weight} ${size}px system-ui,-apple-system,sans-serif`; ctx.textAlign=align; ctx.fillStyle=color; ctx.fillText(t,x,y); }
-  function ellipse(x,y,rx,ry,color){ ctx.fillStyle=color; ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2); ctx.fill(); }
-  function roundRect(x,y,w,h,r,color){ ctx.fillStyle=color; ctx.beginPath(); ctx.roundRect(x,y,w,h,r); ctx.fill(); }
+
+  function addPopup(text,sub,x,y,color='#f0c98e',size=30){
+    popups.push({text, sub, x, y, color, size, life:0, duration:1.0});
+  }
+
+  function triggerShake(mag=8,dur=0.22){
+    shakeMag = Math.max(shakeMag, mag);
+    shakeTime = Math.max(shakeTime, dur);
+  }
+
+  function txt(t,x,y,size,color,align='center',weight=800){
+    ctx.font = `${weight} ${size}px system-ui,-apple-system,sans-serif`;
+    ctx.textAlign = align;
+    ctx.fillStyle = color;
+    ctx.fillText(t, x, y);
+  }
+  function ellipse(x,y,rx,ry,color){
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI*2);
+    ctx.fill();
+  }
+  function roundRect(x,y,w,h,r,color){
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.fill();
+  }
 
   function spawnHazard(){
-    const dir=Math.random()<0.5?1:-1, startX=dir===1?-70:W+70, y=295+Math.random()*310;
-    const pool=level>=2?cfg.lateHazards:cfg.hazards, type=pool[Math.floor(Math.random()*pool.length)];
-    const diffMult=selectedFoodId==='tacos'?1.25:selectedFoodId==='pasty'?1.1:selectedFoodId==='burger'?0.95:0.82;
-    if(type==='fly') hazards.push({type:'fly',x:startX,y,baseY:y,dir,vx:(115+Math.random()*55+level*15)*dir*diffMult,vy:0,amp:24+Math.random()*28,freq:4+Math.random()*3,phase:Math.random()*6.28,r:24,life:0,targeted:false});
-    else if(type==='wasp') hazards.push({type:'wasp',x:startX,y,baseY:y,dir,vx:(160+Math.random()*60)*dir*diffMult,vy:(Math.random()-0.5)*140,amp:0,freq:0,phase:Math.random()*6.28,r:26,life:0,targeted:false,waspMode:'dart',waspTimer:0.3+Math.random()*0.4,targetVx:(175+Math.random()*65)*dir*diffMult,targetVy:(Math.random()-0.5)*220});
-    else if(type==='steam') hazards.push({type:'steam',x:startX,y:Math.min(540,y),baseY:Math.min(540,y),dir,vx:(78+Math.random()*40)*dir*diffMult,vy:0,amp:16,freq:2.1,phase:Math.random()*6.28,r:36,life:0,targeted:false});
-    else if(type==='napkin') hazards.push({type:'napkin',x:startX,y,baseY:y,dir,vx:(95+Math.random()*45)*dir*diffMult,vy:0,amp:30,freq:2.8,phase:Math.random()*6.28,r:32,life:0,targeted:false});
-    else { const sy=285+Math.random()*185; hazards.push({type:'bird',birdType:cfg.birdType,x:startX,y:sy,baseY:sy,dir,vx:(165+Math.random()*55+level*15)*dir*diffMult,vy:0,amp:32,freq:3.2,phase:Math.random()*6.28,r:42,life:0,targeted:false}); }
+    const dir = Math.random() < 0.5 ? 1 : -1;
+    const startX = dir === 1 ? -70 : W + 70;
+    const y = 295 + Math.random()*310;
+    const pool = level >= 2 ? cfg.lateHazards : cfg.hazards;
+    const type = pool[Math.floor(Math.random()*pool.length)];
+    const diffMult = selectedFoodId==='tacos' ? 1.25 : selectedFoodId==='pasty' ? 1.1 : selectedFoodId==='burger' ? 0.95 : 0.82;
+
+    if(type==='fly'){
+      hazards.push({type:'fly',x:startX,y,baseY:y,dir,vx:(115+Math.random()*55+level*15)*dir*diffMult,vy:0,amp:24+Math.random()*28,freq:4+Math.random()*3,phase:Math.random()*6.28,r:24,life:0,targeted:false});
+    } else if(type==='wasp'){
+      hazards.push({
+        type:'wasp',x:startX,y,baseY:y,dir,
+        vx:(160+Math.random()*60)*dir*diffMult,
+        vy:(Math.random()-0.5)*140,
+        amp:0,freq:0,phase:Math.random()*6.28,r:26,life:0,targeted:false,
+        waspMode:'dart',waspTimer:0.3+Math.random()*0.4,
+        targetVx:(175+Math.random()*65)*dir*diffMult,
+        targetVy:(Math.random()-0.5)*220
+      });
+    } else if(type==='steam'){
+      hazards.push({type:'steam',x:startX,y:Math.min(540,y),baseY:Math.min(540,y),dir,vx:(78+Math.random()*40)*dir*diffMult,vy:0,amp:16,freq:2.1,phase:Math.random()*6.28,r:36,life:0,targeted:false});
+    } else if(type==='napkin'){
+      hazards.push({type:'napkin',x:startX,y,baseY:y,dir,vx:(95+Math.random()*45)*dir*diffMult,vy:0,amp:30,freq:2.8,phase:Math.random()*6.28,r:32,life:0,targeted:false});
+    } else if(type==='bird'){
+      const sy = 285 + Math.random()*185;
+      hazards.push({type:'bird',birdType:cfg.birdType,x:startX,y:sy,baseY:sy,dir,vx:(165+Math.random()*55+level*15)*dir*diffMult,vy:0,amp:32,freq:3.2,phase:Math.random()*6.28,r:42,life:0,targeted:false});
+    }
   }
+
   function spawnTargetedBird(){
-    const fromLeft=Math.random()<0.5, startX=fromLeft?-85:W+85, startY=140+Math.random()*140;
-    const dx=px-startX, dy=py-startY, len=Math.max(1,Math.hypot(dx,dy)), spd=cfg.birdSpeed+level*24;
-    hazards.push({type:'bird',birdType:cfg.birdType,x:startX,y:startY,baseY:startY,dir:dx>=0?1:-1,vx:(dx/len)*spd,vy:(dy/len)*spd,amp:0,freq:0,phase:Math.random()*6.28,r:46,life:0,targeted:true});
-    addPopup(cfg.birdCall,`${cfg.birdName.toUpperCase()} SWOOPING!`,W/2,285,'#ff786b',30);
+    const fromLeft = Math.random() < 0.5;
+    const startX = fromLeft ? -85 : W + 85;
+    const startY = 140 + Math.random()*140;
+    const dx = px - startX, dy = py - startY;
+    const len = Math.max(1, Math.hypot(dx, dy));
+    const spd = cfg.birdSpeed + level*24;
+    hazards.push({
+      type:'bird',
+      birdType:cfg.birdType,
+      x:startX, y:startY, baseY:startY,
+      dir:dx >= 0 ? 1 : -1,
+      vx:(dx/len)*spd,
+      vy:(dy/len)*spd,
+      amp:0, freq:0, phase:Math.random()*6.28,
+      r:46, life:0, targeted:true
+    });
+    addPopup(cfg.birdCall, `${cfg.birdName.toUpperCase()} SWOOPING!`, W/2, 285, '#ff786b', 30);
   }
 
   function drawVenueBackground(t){
-    ctx.fillStyle='#efe0c6'; ctx.fillRect(0,0,W,515);
-    ctx.fillStyle='#c9ad85'; ctx.fillRect(0,390,W,125);
-    ctx.fillStyle='#6c4a32'; ctx.fillRect(0,492,W,26);
-    const tbl=ctx.createLinearGradient(0,530,0,H); tbl.addColorStop(0,'#b87f52'); tbl.addColorStop(1,'#82522f');
-    ctx.fillStyle=tbl; ctx.fillRect(0,530,W,H-530);
-    for(const sw of steamWisps){ ctx.fillStyle=`rgba(255,252,245,${sw.alpha})`; ctx.beginPath(); ctx.arc(sw.x+Math.sin(t*1.8+sw.phase)*9,sw.y,sw.r,0,Math.PI*2); ctx.fill(); }
-  }
-  function drawFaceAndMouth(t){
-    ctx.save(); ctx.translate(mouth.x-baseMouth.x,0);
-    ctx.fillStyle='#c99278'; ctx.fillRect(280,265,80,75);
-    ellipse(320,148,128,96,'#5c3c28');
-    ellipse(320,175,112,96,'#e8b497');
-    ellipse(baseMouth.x,baseMouth.y,52,22,'#c46f68');
-    ellipse(baseMouth.x,baseMouth.y,46,16,'#542122');
-    ctx.restore();
-  }
-  function drawShirt(){
-    ctx.save();
-    ctx.beginPath(); ctx.moveTo(95,H); ctx.lineTo(140,605); ctx.quadraticCurveTo(320,535,500,605); ctx.lineTo(545,H); ctx.closePath();
-    ctx.fillStyle='#f7f7f2'; ctx.fill(); ctx.clip();
-    for(const s of stains){ ellipse(s.x,s.y,s.r,s.r*0.82,s.color); ellipse(s.x-s.r*0.2,s.y-s.r*0.2,s.r*0.42,s.r*0.34,s.hi); }
-    ctx.restore();
-    txt(cfg.shirtLabel,320,880,12,'#88968a','center',900);
-  }
-  function drawPlateAndDip(t){
-    ellipse(plate.x,plate.y,158,52,'#fffaf0');
-    if(level===1 && !dipped){
-      ctx.strokeStyle='#ff4f3d'; ctx.lineWidth=3; ctx.setLineDash([6,5]);
-      ctx.beginPath(); ctx.arc(dipPos.x,dipPos.y,41+Math.sin(t*6)*3,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+    if(selectedFoodId==='icecream'){
+      const wall = ctx.createLinearGradient(0,0,0,515);
+      wall.addColorStop(0,'#ffe4ee'); wall.addColorStop(1,'#fff4e8');
+      ctx.fillStyle=wall; ctx.fillRect(0,0,W,515);
+      ctx.fillStyle='#cbeee4'; ctx.fillRect(0,390,W,125);
+      ctx.strokeStyle='#a8d8ca'; ctx.lineWidth=2;
+      for(let x=0;x<W;x+=48){ctx.beginPath();ctx.moveTo(x,390);ctx.lineTo(x,515);ctx.stroke()}
+      for(let y=390;y<515;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+      for(let i=0;i<10;i++){
+        ctx.fillStyle = i%2===0 ? '#f78cb4' : '#fff7f0';
+        ctx.fillRect(i*64,0,64,54);
+        ellipse(i*64+32,54,32,16,i%2===0?'#f78cb4':'#fff7f0');
+      }
+      roundRect(22,82,175,165,12,'#f2c2d4');
+      const sky = ctx.createLinearGradient(0,90,0,240);
+      sky.addColorStop(0,'#9bd7f2'); sky.addColorStop(1,'#e2f5ff');
+      ctx.fillStyle=sky; ctx.fillRect(30,90,159,149);
+      ellipse(78,128,28,14,'#fff'); ellipse(104,132,24,12,'#fff');
+      ctx.fillStyle='#fff'; ctx.fillRect(106,90,7,149); ctx.fillRect(30,162,159,7);
+      roundRect(435,84,182,118,14,'#4d3644');
+      roundRect(443,92,166,102,10,'#3b2834');
+      txt('ICE CREAM',526,125,20,'#ff9ac4','center',900);
+      txt('PARLOUR',526,151,18,'#8be8d5','center',900);
+      txt('SUNDAES • CONES',526,176,10,'#fff0d9','center',800);
+      ctx.fillStyle='#f09ab8'; ctx.fillRect(0,492,W,26);
+      ctx.fillStyle='#fff5f8'; ctx.fillRect(0,518,W,12);
+      const tbl = ctx.createLinearGradient(0,530,0,H);
+      tbl.addColorStop(0,'#fff0f5'); tbl.addColorStop(1,'#e8d5dc');
+      ctx.fillStyle=tbl; ctx.fillRect(0,530,W,H-530);
+      ellipse(96,544,40,14,'rgba(0,0,0,0.12)');
+      ctx.fillStyle='#e2f5ff';
+      ctx.beginPath(); ctx.moveTo(64,485); ctx.lineTo(128,485); ctx.lineTo(108,538); ctx.lineTo(84,538); ctx.closePath(); ctx.fill();
+      ellipse(96,482,28,22,'#ff9ac4'); ellipse(96,464,18,14,'#fff8e6'); ellipse(96,450,7,7,'#d92d48');
+      txt('SUNDAE',96,568,10,'#b55d80','center',900);
+    } else if(selectedFoodId==='burger'){
+      const wall = ctx.createLinearGradient(0,0,0,515);
+      wall.addColorStop(0,'#d3f0ea'); wall.addColorStop(1,'#b5ded6');
+      ctx.fillStyle=wall; ctx.fillRect(0,0,W,515);
+      ctx.fillStyle='#d13b32'; ctx.fillRect(0,378,W,22);
+      ctx.fillStyle='#e6eceb'; ctx.fillRect(0,400,W,10);
+      roundRect(14,418,195,90,14,'#c93830');
+      roundRect(431,418,195,90,14,'#c93830');
+      roundRect(22,30,175,180,10,'#5d7a78');
+      ctx.fillStyle='#ffe2a8'; ctx.fillRect(30,38,159,164);
+      ctx.fillStyle='#d13b32'; ctx.fillRect(30,165,159,37);
+      ctx.fillStyle='#e6eceb'; ctx.fillRect(106,38,7,164);
+      roundRect(432,32,186,118,14,'#2d3b42');
+      ctx.strokeStyle='#ff6b6b'; ctx.lineWidth=4; ctx.beginPath(); ctx.roundRect(439,39,172,104,10); ctx.stroke();
+      txt('DINER',525,94,36,'#ff7f7a','center',900);
+      txt('BURGERS • SHAKES',525,122,11,'#89e8dc','center',800);
+      ctx.fillStyle='#b8c4c2'; ctx.fillRect(0,492,W,26);
+      ctx.fillStyle='#eef4f2'; ctx.fillRect(0,518,W,12);
+      ctx.fillStyle='#f7f2e8'; ctx.fillRect(0,530,W,H-530);
+      for(let y=530;y<H;y+=48){
+        for(let x=0;x<W;x+=48){
+          if(((x/48)+(y-530)/48)%2===0){
+            ctx.fillStyle='rgba(44,128,120,0.22)'; ctx.fillRect(x,y,48,48);
+          }
+        }
+      }
+      ellipse(96,544,36,13,'rgba(0,0,0,0.18)');
+      roundRect(66,466,60,74,10,'#fff');
+      ctx.fillStyle='#ff8fa3'; ctx.fillRect(68,478,56,56);
+      ellipse(96,466,30,10,'#fff6f8');
+      ctx.strokeStyle='#d13b32'; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(104,462); ctx.lineTo(124,424); ctx.stroke();
+      txt('SHAKE',96,568,10,'#1f5c57','center',900);
+    } else if(selectedFoodId==='tacos'){
+      const sky = ctx.createLinearGradient(0,0,0,515);
+      sky.addColorStop(0,'#f78854'); sky.addColorStop(0.6,'#fcc36f'); sky.addColorStop(1,'#f29b57');
+      ctx.fillStyle=sky; ctx.fillRect(0,0,W,515);
+      ellipse(115,120,58,58,'#ffe99e');
+      ctx.fillStyle='#c44d2d'; ctx.fillRect(0,220,W,295);
+      ctx.fillStyle='#2b8a7d'; ctx.fillRect(0,248,W,22);
+      const flagCols=['#e63946','#2a9d8f','#f4a261','#e9c46a','#9b5de5'];
+      ctx.strokeStyle='#4a2c1d'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(0,22); ctx.quadraticCurveTo(320,86,640,22); ctx.stroke();
+      for(let i=0;i<11;i++){
+        const fx = 28 + i*58, fy = 32 + Math.sin((i/10)*Math.PI)*34;
+        ctx.fillStyle = flagCols[i%flagCols.length];
+        ctx.beginPath(); ctx.moveTo(fx-20,fy); ctx.lineTo(fx+20,fy); ctx.lineTo(fx,fy+34); ctx.closePath(); ctx.fill();
+      }
+      roundRect(428,68,188,112,12,'#264653');
+      ctx.strokeStyle='#e9c46a'; ctx.lineWidth=4; ctx.beginPath(); ctx.roundRect(435,75,174,98,9); ctx.stroke();
+      txt('TACOS!',522,126,34,'#f4d35e','center',900);
+      txt('FRESH • SPICY • LOUD',522,154,10,'#fff','center',800);
+      roundRect(542,462,48,46,6,'#b56b45');
+      roundRect(558,412,16,52,8,'#4e9a51');
+      roundRect(544,430,14,10,5,'#4e9a51');
+      roundRect(574,424,14,10,5,'#4e9a51');
+      ctx.fillStyle='#a84125'; ctx.fillRect(0,492,W,26);
+      ctx.fillStyle='#e9c46a'; ctx.fillRect(0,518,W,12);
+      const tbl = ctx.createLinearGradient(0,530,0,H);
+      tbl.addColorStop(0,'#c97b3e'); tbl.addColorStop(1,'#8c4a22');
+      ctx.fillStyle=tbl; ctx.fillRect(0,530,W,H-530);
+      ellipse(96,542,40,14,'rgba(0,0,0,0.2)');
+      roundRect(62,486,68,52,8,'#e63946');
+      ellipse(96,486,34,11,'#a8201a');
+      ellipse(138,530,18,12,'#6bc94b'); ellipse(138,528,13,8,'#a3eb67');
+      txt('SALSA',96,568,10,'#fff4dc','center',900);
+    } else {
+      const wall = ctx.createLinearGradient(0,0,0,500);
+      wall.addColorStop(0,'#d9c3a0'); wall.addColorStop(0.55,'#efe0c6'); wall.addColorStop(1,'#dfcaa7');
+      ctx.fillStyle=wall; ctx.fillRect(0,0,W,515);
+      ctx.fillStyle='#c9ad85'; ctx.fillRect(0,390,W,125);
+      ctx.fillStyle='#b3946a'; ctx.fillRect(0,386,W,8);
+      for(let x=12;x<W;x+=64){ctx.strokeStyle='#b99c74';ctx.lineWidth=2;ctx.strokeRect(x,402,48,96)}
+      ctx.fillStyle='#8c6745'; ctx.fillRect(20,24,185,205);
+      const sky = ctx.createLinearGradient(0,32,0,220);
+      sky.addColorStop(0,'#87c5d6'); sky.addColorStop(0.65,'#cde7eb'); sky.addColorStop(1,'#e8f3dc');
+      ctx.fillStyle=sky; ctx.fillRect(28,32,169,189);
+      ctx.fillStyle='#6aa1b0'; ctx.fillRect(28,150,169,28);
+      ellipse(85,176,55,22,'#6e9b75'); ellipse(165,178,48,20,'#5d8a66');
+      ellipse(74,76,22,22,'#ffe59b');
+      ctx.fillStyle='#f4e6ce'; ctx.fillRect(109,32,8,189); ctx.fillRect(28,122,169,8);
+      ctx.save();
+      const beam = ctx.createLinearGradient(80,40,340,480);
+      beam.addColorStop(0,'rgba(255,244,200,0.22)'); beam.addColorStop(1,'rgba(255,244,200,0)');
+      ctx.fillStyle=beam;
+      ctx.beginPath(); ctx.moveTo(28,32); ctx.lineTo(197,32); ctx.lineTo(440,515); ctx.lineTo(190,515); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      roundRect(438,32,182,126,10,'#7b5334');
+      roundRect(446,40,166,110,6,'#28362f');
+      txt('THE CORNISH CAFÉ',529,63,13,'#f0c98e','center',900);
+      ctx.strokeStyle='#537061'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(462,72); ctx.lineTo(596,72); ctx.stroke();
+      txt('TODAY’S SPECIAL',529,92,10,'#cfe2d6','center',700);
+      txt('STEAK & ALE',529,113,15,'#fff','center',900);
+      txt('HAND-CRIMPED',529,131,11,'#eab36c','center',800);
+      ctx.strokeStyle='#594230'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(0,18); ctx.quadraticCurveTo(320,66,640,14); ctx.stroke();
+      for(let i=0;i<7;i++){
+        const lx=48+i*90, ly=20+Math.sin((i/6)*Math.PI)*24, glow=0.8+Math.sin(t*3+i)*0.15;
+        ellipse(lx,ly+5,14*glow,14*glow,'rgba(255,216,125,0.22)'); ellipse(lx,ly+5,5,6,'#ffe8a3');
+      }
+      roundRect(530,455,66,60,8,'#b56b45'); ellipse(563,455,34,9,'#935232');
+      ctx.fillStyle='#4e8259';
+      for(let i=-2;i<=2;i++){
+        ctx.save(); ctx.translate(563,452); ctx.rotate(i*0.38+Math.sin(t*1.8+i)*0.04);
+        ctx.beginPath(); ctx.ellipse(0,-28,11,28,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+      }
+      ctx.fillStyle='#6c4a32'; ctx.fillRect(0,492,W,26);
+      ctx.fillStyle='#9b6e49'; ctx.fillRect(0,518,W,12);
+      const tbl = ctx.createLinearGradient(0,530,0,H);
+      tbl.addColorStop(0,'#b87f52'); tbl.addColorStop(0.5,'#9e683e'); tbl.addColorStop(1,'#82522f');
+      ctx.fillStyle=tbl; ctx.fillRect(0,530,W,H-530);
+      ctx.fillStyle='#d19b6c'; ctx.fillRect(0,530,W,6);
+      ctx.save(); ctx.translate(102,555); ctx.rotate(-0.18);
+      roundRect(-56,-34,112,68,6,'#f6efe2'); ctx.fillStyle='#c94c3e';
+      for(let gx=-48;gx<48;gx+=18)for(let gy=-28;gy<28;gy+=18)if(((gx+gy)/18)%2===0)ctx.fillRect(gx,gy,9,9);
+      ctx.restore();
+      ellipse(96,544,46,16,'rgba(0,0,0,0.18)'); ellipse(96,540,44,16,'#efe4d2');
+      ctx.fillStyle='#fff8ec'; ctx.fillRect(54,482,84,56);
+      ctx.strokeStyle='#f5ebda'; ctx.lineWidth=11; ctx.beginPath(); ctx.arc(138,509,20,-1.15,1.15); ctx.stroke();
+      ellipse(96,482,42,14,'#fff9ee'); ellipse(96,483,33,10,'#593822');
+      txt('COFFEE',96,568,11,'#fff4dc','center',900);
     }
-  }
-  function drawFood(x,y,t){
-    ctx.save(); ctx.translate(x,y); ellipse(0,-2,66,36,'#dfa150'); ctx.restore();
-  }
-  function drawHazard(h,t){
-    ctx.save(); ctx.translate(h.x,h.y); ellipse(0,0,18,12,'#242424'); ctx.restore();
-  }
-  function stepAndDrawParticles(dt){
-    for(let i=particles.length-1;i>=0;i--){
-      const p=particles[i]; p.life+=dt; p.vy+=p.gravity*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
-      if(p.stainable && p.y>=p.targetY){ addStain(p.x,p.y,p.r*1.15,p.color,p.hi); particles.splice(i,1); updateUI(); continue; }
-      if(!p.stainable && p.life>=p.maxLife){ particles.splice(i,1); continue; }
-      ellipse(p.x,p.y,p.r,p.r*0.78,p.color);
-    }
-  }
-  function stepAndDrawPopups(dt){
-    for(let i=popups.length-1;i>=0;i--){
-      const pop=popups[i]; pop.life+=dt; if(pop.life>=pop.duration){ popups.splice(i,1); continue; }
-      ctx.save(); ctx.globalAlpha=Math.max(0,1-Math.pow(pop.life/pop.duration,1.6));
-      txt(pop.text,pop.x,pop.y-pop.life*52,pop.size,pop.color,'center',900); ctx.restore();
+    for(const sw of steamWisps){
+      ctx.fillStyle = `rgba(255,252,245,${sw.alpha})`;
+      ctx.beginPath(); ctx.arc(sw.x+Math.sin(t*1.8+sw.phase)*9, sw.y, sw.r, 0, Math.PI*2); ctx.fill();
     }
   }
 
-  function updateSimulation(dt,t){
+  function drawFaceAndMouth(t){
+    const targetX = held ? px : 390;
+    const targetY = held ? py : 715;
+    const dx = targetX - mouth.x, dy = targetY - mouth.y, dist = Math.hypot(dx, dy);
+    const proximity = held ? Math.max(0, Math.min(1, 1 - (dist - 45) / 420)) : 0;
+
+    ctx.save();
+    ctx.translate(mouth.x - baseMouth.x, 0);
+
+    if(level===4 && sneezeState==='windup'){
+      const wobble = Math.sin(t*36)*3;
+      ctx.translate(baseMouth.x + wobble, baseMouth.y - 22);
+      ctx.rotate(-0.14);
+      ctx.translate(-baseMouth.x, -baseMouth.y);
+    } else if(level===4 && sneezeState==='blast'){
+      ctx.translate(baseMouth.x, baseMouth.y + 18);
+      ctx.rotate(0.08);
+      ctx.translate(-baseMouth.x, -baseMouth.y);
+    }
+
+    ctx.fillStyle='#c99278'; ctx.fillRect(280,265,80,75);
+    ellipse(320,148,128,96,'#5c3c28');
+    const skin = ctx.createRadialGradient(300,150,20,320,180,120);
+    skin.addColorStop(0,'#f2c5aa'); skin.addColorStop(1,'#d99f84');
+    ellipse(320,175,112,96,skin);
+    ellipse(208,180,16,24,'#d99f84'); ellipse(432,180,16,24,'#d99f84');
+    ctx.fillStyle='#5c3c28';
+    ctx.beginPath(); ctx.moveTo(212,145); ctx.quadraticCurveTo(255,75,320,76); ctx.quadraticCurveTo(385,75,428,145);
+    ctx.quadraticCurveTo(380,106,335,120); ctx.quadraticCurveTo(295,100,255,122); ctx.closePath(); ctx.fill();
+    ellipse(250,198,20,11,'rgba(224,116,108,0.4)'); ellipse(390,198,20,11,'rgba(224,116,108,0.4)');
+
+    const browLift = proximity * 10;
+    ctx.strokeStyle='#4a2f1e'; ctx.lineWidth=6; ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(254,134-browLift); ctx.quadraticCurveTo(278,124-browLift,300,134-browLift);
+    ctx.moveTo(340,134-browLift); ctx.quadraticCurveTo(362,124-browLift,386,134-browLift);
+    ctx.stroke();
+
+    const eyeAngle = Math.atan2(dy, dx), pupilDist = Math.min(7, dist/55);
+    for(const ex of [277, 363]){
+      ellipse(ex,156,22,17,'#fff');
+      ctx.strokeStyle='#c99880'; ctx.lineWidth=2; ctx.beginPath(); ctx.ellipse(ex,156,22,17,0,0,Math.PI*2); ctx.stroke();
+      ellipse(ex+Math.cos(eyeAngle)*pupilDist, 156+Math.sin(eyeAngle)*pupilDist, 9, 9, '#2e211b');
+      ellipse(ex+Math.cos(eyeAngle)*pupilDist-3, 153+Math.sin(eyeAngle)*pupilDist, 3, 3, '#fff');
+    }
+    ellipse(320,176,12,9,'#c88e74');
+    if(level===4 && sneezeState==='windup'){
+      ellipse(320+Math.sin(t*44)*3, 176, 14, 11, 'rgba(240,90,75,0.65)');
+    }
+
+    const isChewing = chewTime > 0, chewWave = isChewing ? Math.abs(Math.sin(t*18))*9 : 0;
+    const mouthRx = isChewing ? 42 : 46 + proximity*16;
+    const mouthRy = isChewing ? 10 + chewWave : 16 + proximity*26;
+    ellipse(baseMouth.x, baseMouth.y, mouthRx+6, mouthRy+6, '#c46f68');
+    ellipse(baseMouth.x, baseMouth.y, mouthRx, mouthRy, '#542122');
+    if(!isChewing || chewWave > 4){
+      ctx.fillStyle='#fffdf7';
+      ctx.beginPath(); ctx.roundRect(baseMouth.x-mouthRx+10, baseMouth.y-mouthRy+2, (mouthRx-10)*2, Math.min(12,mouthRy*0.55), 3); ctx.fill();
+    }
+    ellipse(baseMouth.x, baseMouth.y+mouthRy*0.58, mouthRx*0.55, Math.max(5,mouthRy*0.35), '#d96c6c');
+
+    if(playing && held && (level!==1 || dipped)){
+      const pulse = 1 + Math.sin(t*7.5)*0.08;
+      ctx.save(); ctx.translate(baseMouth.x, baseMouth.y);
+      ctx.strokeStyle='rgba(129,210,155,0.85)'; ctx.lineWidth=2.5; ctx.setLineDash([7,5]);
+      ctx.beginPath(); ctx.ellipse(0,0,BITE_RADIUS,BITE_RADIUS/1.55,0,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle='rgba(248,214,138,0.95)'; ctx.lineWidth=2.5;
+      ctx.beginPath(); ctx.ellipse(0,0,22*pulse,14*pulse,0,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle='rgba(234,179,108,0.35)'; ctx.beginPath(); ctx.arc(0,0,11*pulse,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#fff2bf'; ctx.beginPath(); ctx.arc(0,0,3.5,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='rgba(255,240,180,0.9)'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(-16,0); ctx.lineTo(-7,0); ctx.moveTo(7,0); ctx.lineTo(16,0);
+      ctx.moveTo(0,-13); ctx.lineTo(0,-6); ctx.moveTo(0,6); ctx.lineTo(0,13); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    if(level===4 && sneezeState==='windup'){
+      roundRect(215,58,210,38,12,'rgba(217,56,41,0.92)');
+      txt('🤧 AH... AH...',320,84,20,'#fff','center',900);
+    } else if(level===4 && sneezeState==='blast'){
+      ctx.save();
+      const cone = ctx.createRadialGradient(mouth.x, mouth.y+15, 12, mouth.x, mouth.y+210, 220);
+      cone.addColorStop(0,'rgba(255,255,240,0.68)');
+      cone.addColorStop(0.55,'rgba(220,245,255,0.28)');
+      cone.addColorStop(1,'rgba(220,245,255,0)');
+      ctx.fillStyle=cone;
+      ctx.beginPath();
+      ctx.moveTo(mouth.x-24, mouth.y+10);
+      ctx.lineTo(mouth.x+24, mouth.y+10);
+      ctx.lineTo(mouth.x+215, mouth.y+360);
+      ctx.lineTo(mouth.x-215, mouth.y+360);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawShirt(){
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(95,H); ctx.lineTo(140,605); ctx.quadraticCurveTo(320,535,500,605); ctx.lineTo(545,H); ctx.closePath();
+
+    if(selectedFoodId==='icecream'){
+      ctx.fillStyle='#24a89d'; ctx.fill(); ctx.clip();
+      for(const [fx,fy] of [[180,660],[310,690],[450,650],[220,790],[390,810],[470,760],[160,840]]){
+        for(let a=0;a<5;a++){
+          ctx.save(); ctx.translate(fx,fy); ctx.rotate(a*1.256);
+          ellipse(0,-14,7,14,'#ff8fab'); ctx.restore();
+        }
+        ellipse(fx,fy,6,6,'#ffe66d');
+      }
+    } else if(selectedFoodId==='burger'){
+      ctx.fillStyle='#3b5f8a'; ctx.fill(); ctx.clip();
+      ctx.strokeStyle='rgba(255,255,255,0.25)'; ctx.lineWidth=2; ctx.setLineDash([6,5]);
+      ctx.beginPath(); ctx.moveTo(320,610); ctx.lineTo(320,H); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeRect(195,695,70,70); ctx.strokeRect(375,695,70,70);
+      for(let by=645;by<H;by+=58) ellipse(320,by,5,5,'#d9c098');
+    } else if(selectedFoodId==='tacos'){
+      ctx.fillStyle='#fafaf7'; ctx.fill(); ctx.clip();
+      ctx.fillStyle='#e8e9e4'; ctx.fillRect(308,605,24,H-605);
+      for(let by=645;by<H;by+=58) ellipse(320,by,4.5,4.5,'#c7c9c2');
+      ctx.fillStyle='#eef0ea';
+      ctx.beginPath(); ctx.moveTo(245,565); ctx.lineTo(318,628); ctx.lineTo(295,642); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(395,565); ctx.lineTo(322,628); ctx.lineTo(345,642); ctx.closePath(); ctx.fill();
+    } else {
+      const shirtG = ctx.createLinearGradient(0,560,0,H);
+      shirtG.addColorStop(0,'#f7f7f2'); shirtG.addColorStop(1,'#e2e6de');
+      ctx.fillStyle=shirtG; ctx.fill(); ctx.clip();
+    }
+
+    for(const s of stains){
+      ellipse(s.x, s.y, s.r, s.r*0.82, s.color);
+      ellipse(s.x-s.r*0.2, s.y-s.r*0.2, s.r*0.42, s.r*0.34, s.hi);
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = selectedFoodId==='burger'?'#254061':selectedFoodId==='icecream'?'#197870':'#bdc4b9';
+    ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(95,H); ctx.lineTo(140,605); ctx.quadraticCurveTo(320,535,500,605); ctx.lineTo(545,H); ctx.stroke();
+    txt(cfg.shirtLabel,320,880,12,selectedFoodId==='burger'||selectedFoodId==='icecream'?'#fff':'#88968a','center',900);
+  }
+
+  function drawPlateAndDip(t){
+    const cx=plate.x, cy=plate.y;
+    ellipse(cx,cy+12,162,55,'rgba(0,0,0,0.22)');
+    ellipse(cx,cy,158,52,'#d4c7b3');
+    ellipse(cx,cy-4,152,48,'#fffaf0');
+    ctx.strokeStyle = selectedFoodId==='icecream'?'#f78cb4':selectedFoodId==='burger'?'#d13b32':selectedFoodId==='tacos'?'#2a9d8f':'#3d6f8e';
+    ctx.lineWidth=3;
+    ctx.beginPath(); ctx.ellipse(cx,cy-4,132,40,0,0,Math.PI*2); ctx.stroke();
+    ellipse(cx,cy-4,114,33,'#efe6d6');
+
+    if(level===1){
+      const kx=dipPos.x, ky=dipPos.y;
+      ellipse(kx,ky+2,36,22,'#fff');
+      if(selectedFoodId==='icecream'){
+        ellipse(kx,ky,32,18,'#ffe6f0');
+        const cols=['#ff4d6d','#ffd166','#06d6a0','#118ab2','#9b5de5'];
+        for(let i=0;i<18;i++){
+          const a=i*2.1, r=(i%3)*7+3;
+          ctx.fillStyle=cols[i%cols.length];
+          ctx.fillRect(kx+Math.cos(a)*r-3, ky+Math.sin(a)*(r*0.5)-1.5, 6, 3);
+        }
+      } else if(selectedFoodId==='tacos'){
+        ellipse(kx,ky,33,19,'#b81d13');
+        ellipse(kx-6,ky-4,11,4,'rgba(255,190,120,0.5)');
+        txt('🌶️',kx,ky+5,18,'#fff','center',800);
+      } else {
+        ellipse(kx,ky,33,19,'#cc3024');
+        ellipse(kx-8,ky-5,10,4,'rgba(255,210,200,0.45)');
+      }
+      txt(cfg.dipLabel,kx,ky+36,10,'#9c2c23','center',900);
+      if(!dipped){
+        ctx.strokeStyle='#ff4f3d'; ctx.lineWidth=3; ctx.setLineDash([6,5]);
+        ctx.beginPath(); ctx.arc(kx,ky,41+Math.sin(t*6)*3,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+      }
+    }
+  }
+
+  function drawFood(x,y,t){
+    const scale = Math.max(0.38, 1 - eaten*0.0055);
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(scale,scale);
+    ctx.rotate(held ? -0.08+Math.sin(t*12)*0.02 : -0.10);
+
+    if(held) ellipse(8,28,58,20,'rgba(0,0,0,0.2)');
+
+    if(selectedFoodId==='icecream'){
+      ctx.fillStyle='#d69d52';
+      ctx.beginPath(); ctx.moveTo(-34,0); ctx.lineTo(34,0); ctx.lineTo(0,68); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle='#a8722d'; ctx.lineWidth=2; ctx.stroke();
+      ellipse(0,-10,42,30,'#ff9ac4');
+      ellipse(-14,-24,26,22,'#fff8e6');
+      ellipse(14,-22,24,20,'#a2e8d4');
+      if(dipped && level===1){
+        for(let i=-24;i<=24;i+=12) ellipse(i,-20+(i%3)*5,3,2,'#ffd166');
+      }
+    } else if(selectedFoodId==='burger'){
+      ellipse(0,22,62,22,'#d99543');
+      ellipse(0,10,66,14,'#59321b');
+      ctx.fillStyle='#f4c531'; ctx.fillRect(-54,0,108,8);
+      ellipse(0,-4,64,11,'#6bc94b');
+      ellipse(0,-16,60,26,'#e3a252');
+      for(const [sx,sy] of [[-24,-24],[-4,-30],[18,-25],[30,-16],[-34,-14]]) ellipse(sx,sy,4,2,'#fff0cc');
+      if(dipped && level===1) ellipse(-40,4,14,8,'#d13024');
+    } else if(selectedFoodId==='tacos'){
+      ctx.fillStyle='#e8b84b';
+      ctx.beginPath(); ctx.arc(0,14,62,Math.PI,0); ctx.lineTo(62,20); ctx.lineTo(-62,20); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle='#b8821d'; ctx.lineWidth=3; ctx.stroke();
+      ellipse(0,-16,52,12,'#6bc94b');
+      ellipse(-20,-18,16,8,'#d93829');
+      ellipse(18,-18,18,8,'#f4d35e');
+      if(dipped && level===1) ellipse(-42,0,13,8,'#d92e20');
+    } else {
+      ellipse(0,5,70,40,'#8c5324');
+      const crust = ctx.createLinearGradient(0,-38,0,38);
+      crust.addColorStop(0,'#f4ca7d'); crust.addColorStop(0.55,'#dfa150'); crust.addColorStop(1,'#b3722e');
+      ellipse(0,-2,66,36,crust);
+      ctx.strokeStyle='#fae0a8'; ctx.lineWidth=7; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(-58,-5); ctx.quadraticCurveTo(0,-48,58,-5); ctx.stroke();
+      ctx.strokeStyle='#a8682c'; ctx.lineWidth=2.5;
+      for(let i=-46;i<48;i+=12){ctx.beginPath();ctx.moveTo(i,-19);ctx.lineTo(i+6,-8);ctx.stroke()}
+      if(dipped && level===1) ellipse(-42,6,14,9,'#cc3024');
+    }
+
+    if(eaten>0){
+      const biteR = Math.min(34, 8+eaten*0.28);
+      ctx.fillStyle='#5c321d'; ctx.beginPath(); ctx.arc(48,-6,biteR,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='rgba(185,211,199,0.92)'; ctx.beginPath(); ctx.arc(54,-6,biteR*0.72,0,Math.PI*2); ctx.fill();
+    }
+
+    if(held){
+      ellipse(-28,28,15,20,'#dba586'); ellipse(28,28,15,20,'#dba586');
+      ellipse(-28,26,11,15,'#eab89c'); ellipse(28,26,11,15,'#eab89c');
+    }
+    if(flashTime>0){
+      ctx.globalAlpha = Math.min(0.7, flashTime*3);
+      ellipse(0,-2,68,38,'#ff4f3d');
+    }
+    ctx.restore();
+  }
+
+  function drawHazard(h,t){
+    ctx.save(); ctx.translate(h.x,h.y);
+    if(h.dir===-1) ctx.scale(-1,1);
+
+    if(h.type==='fly'){
+      const flap = Math.sin(t*42+h.phase)*0.55;
+      ctx.save(); ctx.rotate(-0.4+flap); ellipse(-2,-12,13,6,'rgba(235,245,255,0.75)'); ctx.restore();
+      ctx.save(); ctx.rotate(0.4-flap); ellipse(-6,-8,11,5,'rgba(235,245,255,0.75)'); ctx.restore();
+      ellipse(0,0,12,8,'#242424'); ellipse(8,-2,6,5,'#111'); ellipse(11,-3,2.5,2.5,'#e03e2f');
+    } else if(h.type==='wasp'){
+      const flap = Math.sin(t*52+h.phase)*0.6;
+      ctx.save(); ctx.rotate(-0.45+flap); ellipse(-2,-14,15,6,'rgba(255,255,220,0.78)'); ctx.restore();
+      ellipse(0,0,16,9,'#f4c531');
+      ctx.fillStyle='#1f1f1f'; ctx.fillRect(-10,-8,5,16); ctx.fillRect(-1,-9,5,18); ctx.fillRect(8,-7,4,14);
+      ctx.beginPath(); ctx.moveTo(-16,0); ctx.lineTo(-24,0); ctx.lineWidth=2.5; ctx.strokeStyle='#1f1f1f'; ctx.stroke();
+      ellipse(13,-2,5,4,'#111');
+    } else if(h.type==='steam'){
+      const p = 1 + Math.sin(t*6+h.phase)*0.1;
+      ctx.fillStyle='rgba(255,252,244,0.82)';
+      ctx.beginPath(); ctx.arc(-14,2,18*p,0,Math.PI*2); ctx.arc(4,-6,22*p,0,Math.PI*2); ctx.arc(20,4,16*p,0,Math.PI*2); ctx.fill();
+      txt('HOT!',0,4,11,'#c75534','center',900);
+    } else if(h.type==='napkin'){
+      ctx.rotate(Math.sin(t*4+h.phase)*0.35);
+      ctx.fillStyle='#fbf4e8';
+      ctx.beginPath(); ctx.moveTo(-26,-16); ctx.lineTo(24,-20); ctx.lineTo(28,16); ctx.lineTo(-22,20); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle='#d44d3e'; ctx.lineWidth=3; ctx.stroke(); ctx.strokeRect(-14,-10,28,20);
+    } else if(h.type==='bird'){
+      const flap = Math.sin(t*13+h.phase)*18;
+      const bt = h.birdType || cfg.birdType;
+      if(bt==='pigeon'){
+        ctx.fillStyle='#8c97a3'; ctx.strokeStyle='#525c66'; ctx.lineWidth=2.5;
+        ctx.beginPath(); ctx.moveTo(-36,-4+flap); ctx.quadraticCurveTo(-10,-26,0,-6); ctx.quadraticCurveTo(14,-26,34,-4+flap); ctx.quadraticCurveTo(14,4,0,4); ctx.quadraticCurveTo(-14,4,-36,-4+flap); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ellipse(0,2,21,12,'#9aa5b0'); ellipse(17,-4,10,9,'#3b8f7a');
+        ctx.fillStyle='#333'; ctx.beginPath(); ctx.moveTo(26,-6); ctx.lineTo(37,-2); ctx.lineTo(26,2); ctx.closePath(); ctx.fill();
+        ellipse(20,-6,2.2,2.2,'#ff7f32');
+      } else if(bt==='quetzal'){
+        ctx.strokeStyle='#06a77d'; ctx.lineWidth=4;
+        ctx.beginPath(); ctx.moveTo(-20,4); ctx.quadraticCurveTo(-48,18,-72,8+Math.sin(t*10)*8); ctx.stroke();
+        ctx.fillStyle='#06a77d'; ctx.strokeStyle='#045c44'; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.moveTo(-38,-4+flap); ctx.quadraticCurveTo(-12,-28,0,-6); ctx.quadraticCurveTo(16,-28,36,-4+flap); ctx.quadraticCurveTo(14,4,0,4); ctx.quadraticCurveTo(-14,4,-38,-4+flap); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ellipse(0,4,20,12,'#e63946'); ellipse(17,-5,11,9,'#06a77d');
+        ctx.fillStyle='#ffd166'; ctx.beginPath(); ctx.moveTo(27,-7); ctx.lineTo(39,-2); ctx.lineTo(27,2); ctx.closePath(); ctx.fill();
+        ellipse(21,-6,2.2,2.2,'#111');
+      } else {
+        ctx.fillStyle='#fff'; ctx.strokeStyle='#637582'; ctx.lineWidth=2.5;
+        ctx.beginPath(); ctx.moveTo(-38,-4+flap); ctx.quadraticCurveTo(-12,-28,0,-6); ctx.quadraticCurveTo(16,-28,36,-4+flap); ctx.quadraticCurveTo(14,4,0,4); ctx.quadraticCurveTo(-14,4,-38,-4+flap); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ellipse(0,2,22,12,'#f7f9fa'); ellipse(18,-4,11,9,'#fff');
+        ctx.fillStyle='#f0b12b'; ctx.beginPath(); ctx.moveTo(27,-6); ctx.lineTo(40,-2); ctx.lineTo(27,2); ctx.closePath(); ctx.fill();
+        ellipse(21,-6,2.2,2.2,'#111');
+      }
+    }
+    ctx.restore();
+  }
+
+  function stepAndDrawParticles(dt){
+    for(let i=particles.length-1;i>=0;i--){
+      const p=particles[i]; p.life+=dt; p.vy+=p.gravity*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=p.vrot*dt;
+      if(p.stainable && p.y>=p.targetY){
+        addStain(p.x,p.y,p.r*1.15,p.color,p.hi); particles.splice(i,1); updateUI(); continue;
+      }
+      if(!p.stainable && p.life>=p.maxLife){ particles.splice(i,1); continue; }
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ellipse(0,0,p.r,p.r*0.78,p.color); ellipse(-1,-1,p.r*0.35,p.r*0.3,p.hi);
+      ctx.restore();
+    }
+  }
+
+  function stepAndDrawPopups(dt){
+    for(let i=popups.length-1;i>=0;i--){
+      const pop=popups[i]; pop.life+=dt;
+      if(pop.life>=pop.duration){ popups.splice(i,1); continue; }
+      const prog=pop.life/pop.duration, alpha=1-Math.pow(prog,1.6), y=pop.y-prog*52;
+      ctx.save(); ctx.globalAlpha=Math.max(0,alpha);
+      ctx.font=`900 ${pop.size}px system-ui,sans-serif`; ctx.textAlign='center';
+      ctx.strokeStyle='#1f3027'; ctx.lineWidth=6; ctx.strokeText(pop.text,pop.x,y);
+      ctx.fillStyle=pop.color; ctx.fillText(pop.text,pop.x,y);
+      if(pop.sub){
+        ctx.font='800 15px system-ui,sans-serif';
+        ctx.strokeText(pop.sub,pop.x,y+22); ctx.fillStyle='#fff'; ctx.fillText(pop.sub,pop.x,y+22);
+      }
+      ctx.restore();
+    }
+  }
+
+  function updateSimulation(dt, t){
     if(hitCooldown>0) hitCooldown=Math.max(0,hitCooldown-dt);
     if(shakeTime>0) shakeTime=Math.max(0,shakeTime-dt);
     if(flashTime>0) flashTime=Math.max(0,flashTime-dt);
     if(chewTime>0) chewTime=Math.max(0,chewTime-dt);
-    mouth.x = (playing && level===2) ? baseMouth.x + Math.sin(t*2.4)*95 : baseMouth.x;
-    if(playing && !complete){ elapsedTime += dt; $('timeStat').textContent = elapsedTime.toFixed(1)+'s'; }
-    for(const sw of steamWisps){ sw.y-=sw.vy*dt; if(sw.y<320){sw.y=470;sw.x=78+Math.random()*42;} }
+
+    if(playing && level===2){
+      mouth.x = baseMouth.x + Math.sin(t*2.4)*95;
+    } else {
+      mouth.x = baseMouth.x;
+    }
+
+    if(playing && !complete){
+      elapsedTime += dt;
+      $('timeStat').textContent = elapsedTime.toFixed(1) + 's';
+    }
+
+    for(const sw of steamWisps){
+      sw.y -= sw.vy*dt;
+      if(sw.y < 320){ sw.y=470; sw.x=78+Math.random()*42; }
+    }
+
     if(playing){
-      spawnTimer-=dt;
-      if(spawnTimer<=0){ spawnHazard(); spawnTimer=Math.max(0.62,cfg.spawnBase-level*cfg.spawnStep)*(0.72+Math.random()*0.55); }
-      if(held){
-        if(py<bestProgressY-18){bestProgressY=py;stallTimer=Math.max(0,stallTimer-dt*1.8);warningActive=false;}
-        else stallTimer+=dt;
-        if(stallTimer>=cfg.stallTime*0.6 && stallTimer<cfg.stallTime){warningActive=true;updateUI();}
-        if(stallTimer>=cfg.stallTime){spawnTargetedBird();stallTimer=0;warningActive=false;bestProgressY=py;}
+      spawnTimer -= dt;
+      const interval = Math.max(0.62, cfg.spawnBase - level*cfg.spawnStep);
+      if(spawnTimer<=0){
+        spawnHazard();
+        spawnTimer = interval*(0.72 + Math.random()*0.55);
       }
+
+      if(held){
+        if(py < bestProgressY - 18){
+          bestProgressY=py; stallTimer=Math.max(0,stallTimer-dt*1.8); warningActive=false;
+        } else {
+          stallTimer += dt;
+        }
+        if(stallTimer >= cfg.stallTime*0.6 && stallTimer < cfg.stallTime){
+          if(!warningActive){ warningActive=true; updateUI(); }
+        }
+        if(stallTimer >= cfg.stallTime){
+          spawnTargetedBird();
+          stallTimer=0; warningActive=false; bestProgressY=py;
+        }
+      } else {
+        stallTimer=0; warningActive=false;
+      }
+
       if(level===4){
-        if(sneezeState==='idle'){sneezeTimer-=dt;if(sneezeTimer<=0){sneezeState='windup';sneezeDuration=cfg.sneezeWindup;updateUI();}}
-        else if(sneezeState==='windup'){sneezeDuration-=dt;if(sneezeDuration<=0){sneezeState='blast';sneezeDuration=0.45;sneezePenalty+=1;triggerShake(16,0.38);addPopup('ACHOO!','+1% SNEEZE!',mouth.x,mouth.y-25,'#ff8d7d',34);updateUI();}}
-        else{sneezeDuration-=dt;if(sneezeDuration<=0){sneezeState='idle';sneezeTimer=nextSneezeDelay();updateUI();}}
+        if(sneezeState==='idle'){
+          sneezeTimer -= dt;
+          if(sneezeTimer<=0){
+            sneezeState='windup'; sneezeDuration=cfg.sneezeWindup;
+            setFeedback('AH... AH... Back away from the mouth!'); updateUI();
+          }
+        } else if(sneezeState==='windup'){
+          sneezeDuration -= dt;
+          if(sneezeDuration<=0){
+            sneezeState='blast'; sneezeDuration=0.45;
+            sneezePenalty += 1;
+            triggerShake(16,0.38);
+            addPopup('ACHOO!','+1% SNEEZE!',mouth.x,mouth.y-25,'#ff8d7d',34);
+            spawnSparkBurst(mouth.x,mouth.y+25,'#e8f8ff',12);
+            if(held && py<470 && Math.abs(px-mouth.x)<190){
+              spawnCrumbParticles(px,py,9,cfg.crumbColor,false,1.5);
+              addPopup('BLOWN AWAY!','-9 crumbs!',px,py-30,'#ff6f61',26);
+              setFeedback('ACHOO! +1% sneeze & caught in the blast zone!');
+            } else {
+              setFeedback('ACHOO! +1% sneeze! Finish quickly to beat the clock!');
+            }
+            updateUI();
+          }
+        } else if(sneezeState==='blast'){
+          sneezeDuration -= dt;
+          if(sneezeDuration<=0){
+            sneezeState='idle'; sneezeTimer=nextSneezeDelay(); updateUI();
+          }
+        }
       }
     }
+
     for(let i=hazards.length-1;i>=0;i--){
-      const h=hazards[i]; h.life+=dt; h.x+=h.vx*dt; h.y=h.targeted?h.y+h.vy*dt:h.baseY+Math.sin(h.life*h.freq+h.phase)*h.amp;
-      if(h.x<-120||h.x>W+120||h.y<-120||h.y>H+120){hazards.splice(i,1);continue;}
-      if(playing && held && hitCooldown<=0 && Math.hypot(px-h.x,py-h.y)<h.r+36){
-        hitCooldown=0.55; flashTime=0.35; triggerShake(11,0.28);
-        spawnCrumbParticles(px,py,h.type==='bird'?6:3,cfg.crumbColor,false,1.25);
-        h.vx=-h.vx*1.15; updateUI();
+      const h=hazards[i]; h.life+=dt;
+      if(h.type==='wasp'){
+        h.waspTimer -= dt;
+        if(h.waspTimer<=0){
+          if(h.waspMode==='dart'){
+            h.waspMode='hover'; h.waspTimer=0.22+Math.random()*0.25;
+            h.targetVx=h.vx*0.18; h.targetVy=(Math.random()-0.5)*70;
+          } else {
+            h.waspMode='dart'; h.waspTimer=0.35+Math.random()*0.4;
+            h.targetVx=(155+Math.random()*115)*h.dir;
+            h.targetVy=(Math.random()-0.5)*260;
+          }
+        }
+        h.vx += (h.targetVx - h.vx)*Math.min(1,dt*8);
+        h.vy += (h.targetVy - h.vy)*Math.min(1,dt*8);
+        h.x += h.vx*dt; h.y += h.vy*dt;
+        if(h.y<265){h.y=265; h.targetVy=Math.abs(h.targetVy)}
+        if(h.y>630){h.y=630; h.targetVy=-Math.abs(h.targetVy)}
+      } else if(h.targeted){
+        h.x += h.vx*dt; h.y += h.vy*dt;
+      } else {
+        h.x += h.vx*dt;
+        h.y = h.baseY + Math.sin(h.life*h.freq+h.phase)*h.amp;
+      }
+
+      if(h.x<-120||h.x>W+120||h.y<-120||h.y>H+120){ hazards.splice(i,1); continue; }
+
+      if(playing && held && hitCooldown<=0){
+        const d = Math.hypot(px-h.x, py-h.y);
+        if(d < h.r + 36){
+          hitCooldown=0.55; flashTime=0.35; triggerShake(11,0.28);
+          const burst = h.type==='bird' ? 6 : h.type==='wasp' ? 5 : 3;
+          spawnCrumbParticles(px,py,burst,cfg.crumbColor,false,1.25);
+          spawnSparkBurst(h.x,h.y,h.type==='steam'?'#fff5e4':'#ffe39c',8);
+          const label = h.type==='bird' ? cfg.birdCall : h.type==='wasp' ? 'ZAP!' : h.type==='steam' ? 'HOT!' : h.type==='napkin' ? 'FLAP!' : 'BZZZ!';
+          addPopup(label,`-${burst} crumbs!`,px,py-30,'#ff8d7d',28);
+          setFeedback(`Hit a ${h.type==='bird'?cfg.birdName.toLowerCase():h.type}! Crumbs hit your shirt!`);
+          h.vx = -h.vx*1.15; updateUI();
+        }
       }
     }
   }
 
   function drawScene(t){
     ctx.save();
-    if(shakeTime>0) ctx.translate((Math.random()-0.5)*shakeMag*2,(Math.random()-0.5)*shakeMag*2);
-    drawVenueBackground(t); drawFaceAndMouth(t); drawShirt(); drawPlateAndDip(t);
-    if(held) drawFood(px,py,t); else if(eaten<100) drawFood(plate.x,plate.y-8,t);
+    if(shakeTime>0) ctx.translate((Math.random()-0.5)*shakeMag*2, (Math.random()-0.5)*shakeMag*2);
+    drawVenueBackground(t);
+    drawFaceAndMouth(t);
+    drawShirt();
+    drawPlateAndDip(t);
+    if(held) drawFood(px,py,t);
+    else if(eaten<100) drawFood(plate.x,plate.y-8,t);
     for(const h of hazards) drawHazard(h,t);
     ctx.restore();
   }
+
   function drawFrame(now){
-    const dt=Math.min(0.05,(now-lastFrameTime)/1000); lastFrameTime=now; const t=now/1000;
-    updateSimulation(dt,t); drawScene(t); stepAndDrawParticles(dt); stepAndDrawPopups(dt);
+    const dt = Math.min(0.05, (now-lastFrameTime)/1000);
+    lastFrameTime = now;
+    const t = now/1000;
+    updateSimulation(dt, t);
+    drawScene(t);
+    stepAndDrawParticles(dt);
+    stepAndDrawPopups(dt);
+    if(warningActive && playing && Math.sin(t*18)>0){
+      roundRect(140,280,360,42,10,'rgba(217,56,41,0.92)');
+      txt(`! ${cfg.birdName.toUpperCase()} INCOMING ! MOVE UP !`,320,307,17,'#fff','center',900);
+    }
     requestAnimationFrame(drawFrame);
   }
 
-  const escapeHtml = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
 
-  async function openLeaderboardModal(activeFood=selectedFoodId){
+  async function openLeaderboardModal(activeFood = selectedFoodId){
     $('overlay').style.display='flex';
-    const tabs=Object.values(FOODS).map(f=>`<button type="button" class="lb-tab ${f.id===activeFood?'active':''}" data-lb-food="${f.id}">${f.emoji} ${f.name.split(' ')[0]}</button>`).join('');
-    $('overlay').innerHTML=`<div class="dialog"><div class="emoji">🏅</div><h2>Leaderboard</h2><div class="tagline">Lowest Final Shirt % Wins</div><div class="lb-tabs">${tabs}</div><div class="lb-list" id="lbList"></div><div class="btn-row" style="margin-top:8px"><button type="button" id="lbBackBtn" class="btn-alt">BACK</button></div></div>`;
-    const loadTab = async foodKey => {
-      $('overlay').querySelectorAll('.lb-tab').forEach(b=>b.classList.toggle('active',b.dataset.lbFood===foodKey));
-      const listEl=$('lbList');
-      listEl.innerHTML=`<div class="lb-row lb-head"><span>#</span><span>Player</span><span style="text-align:right">Final</span><span style="text-align:right">Time</span></div><div style="padding:14px;text-align:center;color:#c0d3c6;font-size:12px">Loading...</div>`;
-      if(typeof window.loadMessyLeaderboard!=='function'){ listEl.innerHTML=`<div style="padding:14px;text-align:center;color:#ff9d92;font-size:11.5px">Leaderboard SDK still loading...</div>`; return; }
+    const tabs = Object.values(FOODS).map(f =>
+      `<button type="button" class="lb-tab ${f.id===activeFood?'active':''}" data-lb-food="${f.id}">${f.emoji} ${f.name.split(' ')[0]}</button>`
+    ).join('');
+
+    $('overlay').innerHTML = `<div class="dialog">
+      <div class="emoji">🏅</div>
+      <h2>Leaderboard</h2>
+      <div class="tagline">Lowest Final Shirt % Wins</div>
+      <div class="lb-tabs">${tabs}</div>
+      <div class="lb-list" id="lbList">
+        <div class="lb-row lb-head"><span>#</span><span>Player</span><span style="text-align:right">Final</span><span style="text-align:right">Time</span></div>
+        <div style="padding:14px;text-align:center;color:#c0d3c6;font-size:12px">Loading scores...</div>
+      </div>
+      <div class="btn-row" style="margin-top:8px">
+        <button type="button" id="lbBackBtn" class="btn-alt">BACK</button>
+      </div>
+    </div>`;
+
+    const loadTab = async (foodKey) => {
+      $('overlay').querySelectorAll('.lb-tab').forEach(b => b.classList.toggle('active', b.dataset.lbFood === foodKey));
+      const listEl = $('lbList');
+      listEl.innerHTML = `<div class="lb-row lb-head"><span>#</span><span>Player</span><span style="text-align:right">Final</span><span style="text-align:right">Time</span></div><div style="padding:14px;text-align:center;color:#c0d3c6;font-size:12px">Loading...</div>`;
+
+      if(typeof window.loadMessyLeaderboard !== 'function'){
+        listEl.innerHTML = `<div style="padding:14px;text-align:center;color:#ff9d92;font-size:11.5px">Leaderboard SDK still loading...</div>`;
+        return;
+      }
+
       try{
-        const rows=await window.loadMessyLeaderboard(foodKey);
-        listEl.innerHTML=`<div class="lb-row lb-head"><span>#</span><span>Player</span><span style="text-align:right">Final</span><span style="text-align:right">Time</span></div>` +
-          (rows&&rows.length ? rows.map((r,i)=>`<div class="lb-row"><span class="lb-rank">${i+1}</span><span class="lb-name">${escapeHtml(r.name||'Anon')}</span><span class="lb-score">${Number(r.finalScore||0).toFixed(1)}%</span><span class="lb-meta">${Number(r.timeSec||0).toFixed(1)}s</span></div>`).join('') : `<div style="padding:16px;text-align:center;color:#c0d3c6;font-size:12px">No scores yet.</div>`);
-      }catch(_){ listEl.innerHTML=`<div style="padding:14px;text-align:center;color:#ff9d92;font-size:11.5px">Could not load leaderboard.</div>`; }
+        const rows = await window.loadMessyLeaderboard(foodKey);
+        if(!rows || rows.length === 0){
+          listEl.innerHTML = `<div class="lb-row lb-head"><span>#</span><span>Player</span><span style="text-align:right">Final</span><span style="text-align:right">Time</span></div><div style="padding:16px;text-align:center;color:#c0d3c6;font-size:12px">No scores yet for ${FOODS[foodKey].name}. Be the first!</div>`;
+          return;
+        }
+        const body = rows.map((r, idx) => `
+          <div class="lb-row">
+            <span class="lb-rank">${idx + 1}</span>
+            <span class="lb-name" title="Raw ${Number(r.rawScore||0).toFixed(1)}% · ${r.bites||0} bites">${escapeHtml(r.name || 'Anon')}</span>
+            <span class="lb-score">${Number(r.finalScore||0).toFixed(1)}%</span>
+            <span class="lb-meta">${Number(r.timeSec||0).toFixed(1)}s</span>
+          </div>
+        `).join('');
+        listEl.innerHTML = `<div class="lb-row lb-head"><span>#</span><span>Player</span><span style="text-align:right">Final</span><span style="text-align:right">Time</span></div>` + body;
+      }catch(err){
+        const msg = (err && err.message && err.message.includes('index'))
+          ? 'Firestore index needed. Open DevTools Console to click the index link.'
+          : 'Could not load leaderboard right now.';
+        listEl.innerHTML = `<div style="padding:14px;text-align:center;color:#ff9d92;font-size:11.5px">${escapeHtml(msg)}</div>`;
+      }
     };
-    $('overlay').querySelectorAll('.lb-tab').forEach(b=>b.addEventListener('click',()=>loadTab(b.dataset.lbFood)));
-    $('lbBackBtn').addEventListener('click',()=>{ if(complete&&lastRunSummary) showResultOverlay(true); else if(lastOverlayView==='foodSelect') showStartOverlay(); else showIntroOverlay(); });
+
+    $('overlay').querySelectorAll('.lb-tab').forEach(b => {
+      b.addEventListener('click', () => loadTab(b.dataset.lbFood));
+    });
+    $('lbBackBtn').addEventListener('click', () => {
+      if(complete && lastRunSummary) showResultOverlay(true);
+      else if(lastOverlayView === 'foodSelect') showStartOverlay();
+      else showIntroOverlay();
+    });
+
     await loadTab(activeFood);
   }
 
   function showIntroOverlay(){
-    playing=false;held=false;pointer=null;lastOverlayView='intro';hideChallengeToast();
+    playing=false; held=false; pointer=null; lastOverlayView='intro';
+    hideChallengeToast();
+
     $('overlay').style.display='flex';
-    $('overlay').innerHTML=`<div class="dialog"><div class="emoji">👕</div><h2>Messy Man</h2><div class="tagline">Save the shirt: Beat the clock</div><div class="basics-list"><div class="basics-item"><div class="basics-icon">🎯</div><div class="basics-text"><strong>The Aim</strong><span>Eat 100% of your meal while keeping your shirt spotless. Lowest final shirt % wins.</span></div></div><div class="basics-item"><div class="basics-icon">⏱️</div><div class="basics-text"><strong>Beat the Clock</strong><span>Finish under <b>50s</b> for up to <b>30% off</b> your final shirt score (maxed at 30s).</span></div></div></div><div class="btn-row"><button id="introNextBtn">CHOOSE FOOD</button><button type="button" id="introLbBtn" class="btn-alt">LEADERBOARD</button></div></div>`;
-    $('introNextBtn').addEventListener('click',showStartOverlay);
-    $('introLbBtn').addEventListener('click',()=>openLeaderboardModal(selectedFoodId));
+    $('overlay').innerHTML=`<div class="dialog">
+      <div class="emoji">👕</div>
+      <h2>Messy Man</h2>
+      <div class="tagline">Save the shirt: Beat the clock</div>
+      <div class="basics-list">
+        <div class="basics-item">
+          <div class="basics-icon">🎯</div>
+          <div class="basics-text">
+            <strong>The Aim</strong>
+            <span>Eat 100% of your meal while keeping your shirt as spotless as possible. Lowest final shirt % wins!</span>
+          </div>
+        </div>
+        <div class="basics-item">
+          <div class="basics-icon">👆</div>
+          <div class="basics-text">
+            <strong>Smooth Drag &amp; Auto-Bite</strong>
+            <span>Drag food slowly up to the mouth to auto-bite. Moving too fast sheds crumbs; aiming dead centre scores bigger bites.</span>
+          </div>
+        </div>
+        <div class="basics-item">
+          <div class="basics-icon">🐝</div>
+          <div class="basics-text">
+            <strong>Hazards &amp; 5 Challenges</strong>
+            <span>Dodge bugs, steam, napkins &amp; swooping birds. Watch out for dipping bowls, a wobbling head, and Stage 5 sneezes (+1% each)!</span>
+          </div>
+        </div>
+        <div class="basics-item">
+          <div class="basics-icon">⏱️</div>
+          <div class="basics-text">
+            <strong>Beat the Clock</strong>
+            <span>Finish under <b>50s</b> to earn a speed bonus scaling up to <b>30% off</b> your final shirt score (maxed at 30s).</span>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="introNextBtn">CHOOSE FOOD</button>
+        <button type="button" id="introLbBtn" class="btn-alt">LEADERBOARD</button>
+      </div>
+    </div>`;
+
+    $('introNextBtn').addEventListener('click', showStartOverlay);
+    $('introLbBtn').addEventListener('click', () => openLeaderboardModal(selectedFoodId));
     updateUI();
+    drawScene(performance.now()/1000);
   }
 
   function showStartOverlay(){
-    playing=false;held=false;pointer=null;lastOverlayView='foodSelect';hideChallengeToast();
-    const cards=Object.values(FOODS).map(f=>`<button type="button" class="food-card ${f.id===selectedFoodId?'selected':''}" data-food="${f.id}"><div class="food-card-top"><span class="f-emoji">${f.emoji}</span><span class="badge ${f.badge}">${f.difficulty}</span></div><strong>${f.name}</strong><small>${f.venue}</small></button>`).join('');
+    playing=false; held=false; pointer=null; lastOverlayView='foodSelect';
+    hideChallengeToast();
+    const cards = Object.values(FOODS).map(f=>`
+      <button type="button" class="food-card ${f.id===selectedFoodId?'selected':''}" data-food="${f.id}">
+        <div class="food-card-top"><span class="f-emoji">${f.emoji}</span><span class="badge ${f.badge}">${f.difficulty}</span></div>
+        <strong>${f.name}</strong>
+        <small>${f.venue}</small>
+      </button>
+    `).join('');
+
     $('overlay').style.display='flex';
-    $('overlay').innerHTML=`<div class="dialog"><div class="emoji">${cfg.emoji}</div><h2>Choose Your Meal</h2><div class="food-grid">${cards}</div><div class="btn-row"><button id="startBtn">START EATING ${cfg.name.toUpperCase()}</button></div></div>`;
-    $('overlay').querySelectorAll('.food-card').forEach(btn=>btn.addEventListener('click',()=>{selectedFoodId=btn.dataset.food;cfg=FOODS[selectedFoodId];showStartOverlay();}));
-    $('startBtn').addEventListener('click',startGame);
+    $('overlay').innerHTML=`<div class="dialog">
+      <div class="emoji">${cfg.emoji}</div>
+      <h2>Choose Your Meal</h2>
+      <div class="tagline">Pick a food &amp; difficulty</div>
+      <div class="food-grid">${cards}</div>
+      <div class="btn-row">
+        <button id="startBtn">START EATING ${cfg.name.toUpperCase()}</button>
+      </div>
+      <div class="btn-row" style="margin-top:6px">
+        <button type="button" id="startHowBtn" class="btn-alt">HOW TO PLAY</button>
+        <button type="button" id="startLbBtn" class="btn-alt">LEADERBOARD</button>
+      </div>
+    </div>`;
+
+    $('overlay').querySelectorAll('.food-card').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        selectedFoodId = btn.dataset.food;
+        cfg = FOODS[selectedFoodId];
+        showStartOverlay();
+        drawScene(performance.now()/1000);
+      });
+    });
+    $('startBtn').addEventListener('click', startGame);
+    $('startHowBtn').addEventListener('click', showIntroOverlay);
+    $('startLbBtn').addEventListener('click', () => openLeaderboardModal(selectedFoodId));
     updateUI();
+    drawScene(performance.now()/1000);
   }
 
-  function showResultOverlay(skipPrompt=false){
+  function showResultOverlay(skipPrompt = false){
     $('overlay').style.display='flex';
     const summary = finalizeRunSummary();
-    const { rawScore, timeSec, finalScore, bonusDisplay } = summary;
-    const savedName = (()=>{try{return localStorage.getItem('messyManName')||'';}catch(_){return '';}})();
+    const { rawScore, timeSec, finalScore, bonusDisplay, bites } = summary;
+    const savedName = (()=>{ try{ return localStorage.getItem('messyManName') || ''; }catch(_){ return ''; } })();
 
     if(!skipPrompt && !scoreSubmittedForRun){
-      $('overlay').innerHTML=`<div class="dialog"><div class="emoji">🏅</div><h2>${cfg.name} Complete!</h2><div class="tagline">Add your score to the leaderboard?</div><div class="result-grid"><div class="result-box" style="grid-column:span 2;border-color:#f0c98e;background:#243b2f"><small>FINAL SCORE (WITH TIME BONUS)</small><strong style="font-size:28px;color:#fff8e8">${finalScore.toFixed(1)}%</strong></div><div class="result-box"><small>TIME</small><strong>${timeSec.toFixed(1)}s</strong></div><div class="result-box"><small>SPEED BONUS</small><strong style="font-size:11.5px;color:#81d29b">${bonusDisplay}</strong></div></div><div class="share-box"><div class="share-label">Your Nickname</div><input type="text" id="lbPromptNameInput" class="lb-input" maxlength="18" value="${escapeHtml(savedName)}" style="width:100%"><div class="share-status" id="lbPromptStatus"></div></div><div class="btn-row"><button type="button" id="lbPromptSubmitBtn">SUBMIT SCORE</button><button type="button" id="lbPromptSkipBtn" class="btn-alt">SKIP</button></div></div>`;
-      $('lbPromptSkipBtn').addEventListener('click',()=>showResultOverlay(true));
-      $('lbPromptSubmitBtn').addEventListener('click',async()=>{
-        const name=($('lbPromptNameInput').value||'').trim();
-        if(!name){$('lbPromptStatus').textContent='Enter a nickname or tap Skip.';return;}
-        try{localStorage.setItem('messyManName',name);}catch(_){}
-        if(typeof window.submitMessyScore!=='function'){$('lbPromptStatus').textContent='SDK not ready.';return;}
-        await window.submitMessyScore({name,food:summary.food,rawScore:summary.rawScore,timeSec:summary.timeSec,finalScore:summary.finalScore,bites:summary.bites});
-        scoreSubmittedForRun=true; showResultOverlay(true);
+      $('overlay').innerHTML=`<div class="dialog">
+        <div class="emoji">🏅</div>
+        <h2>${cfg.name} Complete!</h2>
+        <div class="tagline">Add your score to the leaderboard?</div>
+        <div class="result-grid" style="margin:8px 0 10px">
+          <div class="result-box" style="grid-column:span 2;border-color:#f0c98e;background:#243b2f">
+            <small>FINAL SCORE (WITH TIME BONUS)</small>
+            <strong style="font-size:28px;color:#fff8e8">${finalScore.toFixed(1)}%</strong>
+          </div>
+          <div class="result-box"><small>TIME</small><strong style="font-size:14px">${timeSec.toFixed(1)}s</strong></div>
+          <div class="result-box"><small>SPEED BONUS</small><strong style="font-size:11.5px;color:#81d29b">${bonusDisplay}</strong></div>
+        </div>
+        <div class="share-box" style="margin-bottom:8px">
+          <div class="share-label">Your Nickname</div>
+          <input type="text" id="lbPromptNameInput" class="lb-input" maxlength="18" placeholder="Enter nickname (1–18 chars)" value="${escapeHtml(savedName)}" style="width:100%">
+          <div class="share-status" id="lbPromptStatus"></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="lbPromptSubmitBtn">SUBMIT SCORE</button>
+          <button type="button" id="lbPromptSkipBtn" class="btn-alt">SKIP</button>
+        </div>
+      </div>`;
+
+      const setPromptStatus = (msg, isError=false) => {
+        const el = $('lbPromptStatus');
+        if(!el) return;
+        el.style.color = isError ? '#ff9d92' : '#81d29b';
+        el.textContent = msg;
+      };
+
+      const nameInput = $('lbPromptNameInput');
+      setTimeout(() => { try{ nameInput.focus(); }catch(_){} }, 50);
+
+      $('lbPromptSkipBtn').addEventListener('click', () => {
+        showResultOverlay(true);
       });
+
+      $('lbPromptSubmitBtn').addEventListener('click', async () => {
+        const name = (nameInput.value || '').trim();
+        if(!name){
+          setPromptStatus('Enter a nickname (1–18 chars) or tap Skip.', true);
+          return;
+        }
+        try{ localStorage.setItem('messyManName', name); }catch(_){}
+        if(typeof window.submitMessyScore !== 'function'){
+          setPromptStatus('Leaderboard SDK not ready yet. Try again or Skip.', true);
+          return;
+        }
+        const btn = $('lbPromptSubmitBtn');
+        const skipBtn = $('lbPromptSkipBtn');
+        btn.disabled = true;
+        skipBtn.disabled = true;
+        setPromptStatus('Saving to leaderboard...');
+        try{
+          await window.submitMessyScore({
+            name,
+            food: summary.food,
+            rawScore: summary.rawScore,
+            timeSec: summary.timeSec,
+            finalScore: summary.finalScore,
+            bites: summary.bites
+          });
+          scoreSubmittedForRun = true;
+          showResultOverlay(true);
+        }catch(err){
+          btn.disabled = false;
+          skipBtn.disabled = false;
+          setPromptStatus('Could not save score. Check connection or tap Skip.', true);
+        }
+      });
+
       return;
     }
 
-    const shareText = `Messy Man — ${cfg.name}: Final ${finalScore.toFixed(1)}% (Raw ${rawScore.toFixed(1)}%, ${bonusDisplay}, ${timeSec.toFixed(1)}s, ${summary.bites} bites)`;
-    $('overlay').innerHTML=`<div class="dialog"><div class="emoji">🏆</div><h2>${cfg.name} Finished!</h2><div class="result-grid"><div class="result-box" style="grid-column:span 2;border-color:#f0c98e;background:#243b2f"><small>FINAL SCORE (WITH TIME BONUS)</small><strong style="font-size:26px;color:#fff8e8">${finalScore.toFixed(1)}%</strong></div><div class="result-box"><small>RAW SHIRT COVERED</small><strong>${rawScore.toFixed(1)}%</strong></div><div class="result-box"><small>SPEED BONUS</small><strong style="font-size:12px;color:#81d29b">${bonusDisplay}</strong></div><div class="result-box"><small>TIME</small><strong>${timeSec.toFixed(1)}s</strong></div><div class="result-box"><small>TOTAL BITES</small><strong>${summary.bites}</strong></div></div><p class="objective">Calc check: ${rawScore.toFixed(1)}% → ${finalScore.toFixed(1)}% @ ${timeSec.toFixed(1)}s (${bonusDisplay})</p><div class="share-box"><div class="share-actions"><button type="button" id="copyScoreBtn" class="btn-alt">COPY SCORE</button><button type="button" id="waShareBtn" class="btn-whatsapp">WHATSAPP</button></div><div class="share-status" id="shareStatus"></div></div><div class="btn-row"><button id="againBtn">PLAY AGAIN</button><button type="button" id="resultLbBtn" class="btn-alt">LEADERBOARD</button><button id="changeFoodBtn" class="btn-alt">CHOOSE FOOD</button></div></div>`;
-    $('copyScoreBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText);$('shareStatus').textContent='Copied!';}catch(_){$('shareStatus').textContent='Copy unavailable.';}});
-    $('waShareBtn').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent(shareText),'_blank','noopener,noreferrer'));
-    $('againBtn').addEventListener('click',startGame);
-    $('resultLbBtn').addEventListener('click',()=>openLeaderboardModal(selectedFoodId));
-    $('changeFoodBtn').addEventListener('click',showStartOverlay);
+    const rating = finalScore<5 ? 'Spotless legend! Hardly a crumb wasted.' : finalScore<15 ? 'Brilliant effort! Respectably clean shirt.' : finalScore<30 ? 'A few messy battle scars from the gauntlet!' : `The ${cfg.birdName.toLowerCase()}s and crumbs won this round!`;
+    const shareUrl = (window.location && /^https?:$/i.test(window.location.protocol))
+      ? window.location.href
+      : '';
+    const shareLines = [
+      `Messy Man — Save the shirt: Beat the clock!`,
+      `Final Score: ${finalScore.toFixed(1)}% shirt covered`,
+      `Food: ${cfg.name} (${cfg.difficulty})`,
+      `Raw Shirt: ${rawScore.toFixed(1)}% | Speed Bonus: ${bonusDisplay}`,
+      `Time: ${timeSec.toFixed(1)}s | Bites: ${bites}`
+    ];
+    if(shareUrl) shareLines.push(shareUrl);
+    const shareText = shareLines.join('\n');
+    const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+
+    $('overlay').innerHTML=`<div class="dialog">
+      <div class="emoji">🏆</div>
+      <h2>${cfg.name} Finished!</h2>
+      <div class="result-grid">
+        <div class="result-box" style="grid-column:span 2;border-color:#f0c98e;background:#243b2f">
+          <small>FINAL SCORE (WITH TIME BONUS)</small>
+          <strong style="font-size:26px;color:#fff8e8">${finalScore.toFixed(1)}%</strong>
+        </div>
+        <div class="result-box"><small>RAW SHIRT COVERED</small><strong>${rawScore.toFixed(1)}%</strong></div>
+        <div class="result-box"><small>SPEED BONUS</small><strong style="font-size:12px;color:#81d29b">${bonusDisplay}</strong></div>
+        <div class="result-box"><small>TIME</small><strong style="font-size:14px">${timeSec.toFixed(1)}s</strong></div>
+        <div class="result-box"><small>TOTAL BITES</small><strong style="font-size:14px">${bites}</strong></div>
+      </div>
+      <div class="share-box">
+        <div class="share-label">Share Final Score</div>
+        <div class="share-actions">
+          <button type="button" id="copyScoreBtn" class="btn-alt">COPY SCORE</button>
+          <button type="button" id="waShareBtn" class="btn-whatsapp">WHATSAPP</button>
+          ${canNativeShare ? '<button type="button" id="nativeShareBtn" class="btn-native">SHARE...</button>' : ''}
+        </div>
+        <div class="share-status" id="shareStatus"></div>
+      </div>
+      <p class="objective">${rating}<br><span style="opacity:.75;font-size:9.5px">Calc check: ${rawScore.toFixed(1)}% → ${finalScore.toFixed(1)}% @ ${timeSec.toFixed(1)}s (${bonusDisplay})</span></p>
+      <div class="btn-row">
+        <button id="againBtn">PLAY AGAIN</button>
+        <button type="button" id="resultLbBtn" class="btn-alt">LEADERBOARD</button>
+        <button id="changeFoodBtn" class="btn-alt">CHOOSE FOOD</button>
+      </div>
+    </div>`;
+
+    const setShareStatus = (msg, isError=false) => {
+      const el = $('shareStatus');
+      if(!el) return;
+      el.style.color = isError ? '#ff9d92' : '#81d29b';
+      el.textContent = msg;
+    };
+
+    const copyFallback = (text) => {
+      try{
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      }catch(_){
+        return false;
+      }
+    };
+
+    $('copyScoreBtn').addEventListener('click', async () => {
+      if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+        try{
+          await navigator.clipboard.writeText(shareText);
+          setShareStatus('Copied!');
+          return;
+        }catch(_){}
+      }
+      if(copyFallback(shareText)){
+        setShareStatus('Copied!');
+      } else {
+        setShareStatus('Copy unavailable on this browser.', true);
+      }
+    });
+
+    $('waShareBtn').addEventListener('click', () => {
+      const url = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    if(canNativeShare){
+      $('nativeShareBtn').addEventListener('click', async () => {
+        try{
+          await navigator.share({title:'Messy Man', text:shareText, url:shareUrl || undefined});
+          setShareStatus('Shared!');
+        }catch(err){
+          if(err && err.name !== 'AbortError'){
+            setShareStatus('Share cancelled or unavailable.', true);
+          }
+        }
+      });
+    }
+
+    $('againBtn').addEventListener('click', startGame);
+    $('resultLbBtn').addEventListener('click', () => openLeaderboardModal(selectedFoodId));
+    $('changeFoodBtn').addEventListener('click', showStartOverlay);
   }
 
   function startGame(){
-    cfg=FOODS[selectedFoodId]; level=0;playing=true;complete=false;eaten=0;totalBites=0;dipped=false;held=false;
-    stains=[];hazards=[];particles=[];popups=[];pointer=null;px=plate.x;py=plate.y-8;
-    crumbMeter=0;lastMoveTime=0;hitCooldown=0;shakeTime=0;flashTime=0;chewTime=0;elapsedTime=0;
-    mouth.x=baseMouth.x;lastRunSummary=null;scoreSubmittedForRun=false;sneezePenalty=0;
-    $('overlay').style.display='none'; updateUI(); showChallengeToast();
+    cfg = FOODS[selectedFoodId];
+    level=0; playing=true; complete=false; eaten=0; totalBites=0; dipped=false; held=false;
+    stains=[]; hazards=[]; particles=[]; popups=[]; pointer=null; px=plate.x; py=plate.y-8;
+    crumbMeter=0; lastMoveTime=0; hitCooldown=0; shakeTime=0; flashTime=0; chewTime=0;
+    elapsedTime=0; mouth.x=baseMouth.x; lastRunSummary=null; scoreSubmittedForRun=false;
+    stallTimer=0; bestProgressY=plate.y; warningActive=false; spawnTimer=0.6;
+    sneezeState='idle'; sneezeTimer=nextSneezeDelay(); sneezeDuration=0; sneezePenalty=0;
+    $('overlay').style.display='none';
+    setFeedback(`Lift the ${cfg.name.toLowerCase()} smoothly, dodge hazards, and finish under 50s!`);
+    updateUI();
+    showChallengeToast();
   }
+
   function finishStage(){
-    held=false;pointer=null;dipped=false;
-    if(level===4){playing=false;complete=true;finalizeRunSummary();hideChallengeToast();updateUI();showResultOverlay();return;}
-    level++;hazards=[];spawnTimer=0.75;updateUI();showChallengeToast();
+    held=false; pointer=null; dipped=false; stallTimer=0; warningActive=false;
+    sneezeState='idle'; sneezeTimer=nextSneezeDelay(); sneezeDuration=0;
+    if(level===4){
+      playing=false; complete=true;
+      finalizeRunSummary();
+      hideChallengeToast(); updateUI(); showResultOverlay(); return;
+    }
+    level++; hazards=[]; spawnTimer=0.75; updateUI();
+    showChallengeToast();
+    setFeedback(level===1 ? `Stage 2! Dip into the ${cfg.dipLabel.toLowerCase()} first!` : `${cfg.stages[level].name}! Keep moving!`);
   }
+
   function triggerAutoBite(dist){
     if(!playing) return;
-    held=false;pointer=null;px=plate.x;py=plate.y-8;chewTime=0.55;
-    const accuracy=Math.max(0,1-dist/BITE_RADIUS);
-    const biteSize=Math.round((cfg.minBite+accuracy*(cfg.maxBite-cfg.minBite))*10)/10;
-    totalBites++; eaten=Math.min(100,eaten+biteSize); updateUI();
-    if(eaten>=100||eaten>=cfg.stages[level].milestone){eaten=cfg.stages[level].milestone;updateUI();finishStage();}
+    held=false; pointer=null; px=plate.x; py=plate.y-8; chewTime=0.55; stallTimer=0; warningActive=false;
+    const accuracy = Math.max(0, 1 - dist/BITE_RADIUS);
+    const biteSize = Math.round((cfg.minBite + accuracy*(cfg.maxBite-cfg.minBite))*10)/10;
+    totalBites++;
+    eaten = Math.min(100, eaten + biteSize);
+    if(level===3 && Math.random()<0.45) spawnCrumbParticles(mouth.x,mouth.y+22,2,cfg.crumbColor,false,0.65);
+
+    let title='CHOMP!', color='#81d29b', msg=`Nice bite! (+${biteSize.toFixed(1)}%)`;
+    if(accuracy>=0.72){
+      title='MASSIVE BITE!'; color='#f0c98e'; msg=`MASSIVE BITE! Dead centre! (+${biteSize.toFixed(1)}%)`;
+      spawnSparkBurst(mouth.x,mouth.y,'#f0c98e',10);
+    } else if(accuracy<0.38){
+      title='NIBBLE!'; color='#f5b79c'; msg=`Tiny nibble! Aim closer to the centre. (+${biteSize.toFixed(1)}%)`;
+    }
+    addPopup(title,`+${biteSize.toFixed(0)}% eaten`,mouth.x,mouth.y-30,color,accuracy>=0.72?33:28);
+    updateUI();
+
+    if(eaten>=100 || eaten>=cfg.stages[level].milestone){
+      eaten=cfg.stages[level].milestone; updateUI(); finishStage();
+    } else {
+      setFeedback(msg);
+    }
   }
-  const pointerPos = e => {const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};};
-  function onDown(e){if(!playing||held)return;const p=pointerPos(e);if(p.y>600&&p.y<825&&p.x>195&&p.x<585&&eaten<100){held=true;pointer=e.pointerId;px=p.x;py=p.y;bestProgressY=py;stallTimer=0;lastMoveTime=performance.now();try{canvas.setPointerCapture(e.pointerId);}catch(_){}updateUI();}}
+
+  function pointerPos(e){
+    const r = canvas.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height};
+  }
+
+  function onDown(e){
+    if(!playing || held) return;
+    const p = pointerPos(e);
+    if(p.y>600 && p.y<825 && p.x>195 && p.x<585 && eaten<100){
+      held=true; pointer=e.pointerId; px=p.x; py=p.y;
+      bestProgressY=py; stallTimer=0; warningActive=false;
+      lastMoveTime=performance.now(); crumbMeter=0;
+      try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
+      setFeedback(level===1&&!dipped ? `Dip into the ${cfg.dipLabel.toLowerCase()} first!` : 'Dodge hazards & aim for the bull’s-eye!');
+      updateUI();
+    }
+  }
+
   function onMove(e){
-    if(!held||e.pointerId!==pointer||!playing)return;
-    const p=pointerPos(e),now=performance.now(),distance=Math.hypot(p.x-px,p.y-py),elapsed=Math.max(8,now-(lastMoveTime||now-16)),speed=distance/elapsed;
-    const activeThreshold=level===4?cfg.speedThreshold*0.5:cfg.speedThreshold;
-    if(speed>activeThreshold){crumbMeter+=(speed-activeThreshold)*cfg.speedMult;while(crumbMeter>=1){spawnCrumbParticles(px,py,1,cfg.crumbColor,false,0.75);crumbMeter-=1;}}
-    lastMoveTime=now;px=p.x;py=p.y;
-    if(level===1&&!dipped&&Math.hypot(px-dipPos.x,py-dipPos.y)<56){dipped=true;setFeedback(`Perfect ${cfg.dipLabel.toLowerCase()} dip!`);}
-    const mouthDist=Math.hypot(px-mouth.x,(py-mouth.y)*1.55);
-    if(mouthDist<BITE_RADIUS && (level!==1||dipped)){triggerAutoBite(mouthDist);return;}
+    if(!held || e.pointerId!==pointer || !playing) return;
+    const p = pointerPos(e), now = performance.now();
+    const distance = Math.hypot(p.x-px, p.y-py);
+    const elapsed = Math.max(8, now-(lastMoveTime||now-16));
+    const speed = distance/elapsed;
+
+    const activeThreshold = level===4 ? cfg.speedThreshold*0.5 : cfg.speedThreshold;
+    if(speed>activeThreshold){
+      const mult = cfg.speedMult*(level===4?1.65:level===3?1.35:1.0);
+      crumbMeter += (speed-activeThreshold)*mult;
+      while(crumbMeter>=1){ spawnCrumbParticles(px,py,1,cfg.crumbColor,false,0.75); crumbMeter-=1; }
+    }
+    if(distance>16 && py<670 && Math.random()<cfg.distChance*(level===4?1.75:level===3?1.45:1)){
+      spawnCrumbParticles(px,py,1,cfg.crumbColor,false,0.65);
+    }
+
+    lastMoveTime=now; px=p.x; py=p.y;
+
+    if(level===1 && !dipped && Math.hypot(px-dipPos.x,py-dipPos.y)<56){
+      dipped=true;
+      spawnCrumbParticles(dipPos.x,dipPos.y,5,cfg.dipColor,true,0.9);
+      addPopup('DIPPED!','Now aim for mouth',dipPos.x,dipPos.y-35,'#ff9a8a',26);
+      setFeedback(`Perfect ${cfg.dipLabel.toLowerCase()} dip! Head up to your mouth.`);
+    }
+
+    const mouthDist = Math.hypot(px-mouth.x, (py-mouth.y)*1.55);
+    if(mouthDist<BITE_RADIUS){
+      if(level===1 && !dipped){
+        setFeedback(`Dip in the ${cfg.dipLabel.toLowerCase()} on the plate first!`);
+      } else {
+        triggerAutoBite(mouthDist);
+        return;
+      }
+    } else if(speed>activeThreshold){
+      setFeedback(level===4 ? 'Too fast! The last 25% is ultra fragile!' : 'Too fast! Smooth movements keep crumbs off your shirt.');
+    }
     updateUI();
   }
-  function onUp(e){if(e.pointerId!==pointer)return;pointer=null;held=false;updateUI();}
 
-  canvas.addEventListener('pointerdown',onDown); canvas.addEventListener('pointermove',onMove);
-  canvas.addEventListener('pointerup',onUp); canvas.addEventListener('pointercancel',onUp);
-  $('restart').addEventListener('click',startGame); $('menuBtn').addEventListener('click',showStartOverlay);
-  showIntroOverlay(); requestAnimationFrame(drawFrame);
+  function onUp(e){
+    if(e.pointerId!==pointer) return;
+    pointer=null; held=false; stallTimer=0; warningActive=false;
+    if(py<620 && Math.random()<0.75){
+      spawnCrumbParticles(px,py,py<450?3:1,cfg.crumbColor,false,0.9);
+      setFeedback('Dropped too high! Crumbs hit your shirt.');
+    } else {
+      setFeedback(`Put down. Lift the ${cfg.name.toLowerCase()} again.`);
+    }
+    updateUI();
+  }
+
+  canvas.addEventListener('pointerdown', onDown);
+  canvas.addEventListener('pointermove', onMove);
+  canvas.addEventListener('pointerup', onUp);
+  canvas.addEventListener('pointercancel', onUp);
+  $('restart').addEventListener('click', startGame);
+  $('menuBtn').addEventListener('click', showStartOverlay);
+
+  if(typeof ResizeObserver !== 'undefined'){
+    new ResizeObserver(()=>drawScene(performance.now()/1000)).observe(wrap);
+  }
+
+  showIntroOverlay();
+  requestAnimationFrame(drawFrame);
 };
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 })();
 </script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-  const app = initializeApp({ apiKey:"AIzaSyAFDvb6OdXDKJj0g3rmN3iltqrSUE4YSo0", authDomain:"messy-man.firebaseapp.com", projectId:"messy-man", storageBucket:"messy-man.firebasestorage.app", messagingSenderId:"5810745410", appId:"1:5810745410:web:de07e0c15e0a805d77bddb" });
-  const db = getFirestore(app);
-  window.submitMessyScore = async entry => {
-    const name = String(entry.name||'').trim().slice(0,18);
-    const food = String(entry.food||'');
-    const breakdown = window.computeMessyScoreBreakdown(entry.rawScore, entry.timeSec);
-    await addDoc(collection(db,'scores'), { name, food, rawScore:breakdown.rawScore, timeSec:breakdown.timeSec, finalScore:breakdown.finalScore, bites:Math.max(0,Math.round(Number(entry.bites)||0)), createdAt:serverTimestamp() });
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    query,
+    where,
+    orderBy,
+    limit,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAFDvb6OdXDKJj0g3rmN3iltqrSUE4YSo0",
+    authDomain: "messy-man.firebaseapp.com",
+    projectId: "messy-man",
+    storageBucket: "messy-man.firebasestorage.app",
+    messagingSenderId: "5810745410",
+    appId: "1:5810745410:web:de07e0c15e0a805d77bddb"
   };
-  window.loadMessyLeaderboard = async food => {
-    const q = query(collection(db,'scores'), where('food','==',food), orderBy('finalScore','asc'), orderBy('timeSec','asc'), limit(10));
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.submitMessyScore = async function submitMessyScore(entry){
+    const name = String(entry.name || '').trim().slice(0, 18);
+    const food = String(entry.food || '');
+    const bites = Math.max(0, Math.round(Number(entry.bites) || 0));
+    const breakdown = typeof window.computeMessyScoreBreakdown === 'function'
+      ? window.computeMessyScoreBreakdown(entry.rawScore, entry.timeSec)
+      : {
+          rawScore: Number(Math.max(0, Math.min(100, Number(entry.rawScore) || 0)).toFixed(1)),
+          timeSec: Number(Math.max(0, Number(entry.timeSec) || 0).toFixed(1)),
+          finalScore: Number(Math.max(0, Math.min(100, Number(entry.finalScore) || 0)).toFixed(1))
+        };
+
+    if(!name || !['icecream','burger','pasty','tacos'].includes(food)){
+      throw new Error('Invalid score payload');
+    }
+
+    await addDoc(collection(db, 'scores'), {
+      name,
+      food,
+      rawScore: breakdown.rawScore,
+      timeSec: breakdown.timeSec,
+      finalScore: breakdown.finalScore,
+      bites,
+      createdAt: serverTimestamp()
+    });
+  };
+
+  window.loadMessyLeaderboard = async function loadMessyLeaderboard(food){
+    const q = query(
+      collection(db, 'scores'),
+      where('food', '==', food),
+      orderBy('finalScore', 'asc'),
+      orderBy('timeSec', 'asc'),
+      limit(10)
+    );
     const snap = await getDocs(q);
-    return snap.docs.map(d=>d.data());
+    return snap.docs.map(d => d.data());
   };
 </script>
 </body>
