@@ -122,6 +122,24 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
   font-size:10.5px;line-height:1.32;color:#e8f1e6;margin:0 0 8px;
   background:#1f3228;border:1px solid #486353;border-radius:9px;padding:6px 8px;
 }
+
+/* First-page basics list */
+.basics-list{
+  display:flex;flex-direction:column;gap:6px;margin:4px 0 10px;text-align:left;
+}
+.basics-item{
+  display:flex;align-items:flex-start;gap:9px;
+  background:#1f3228;border:1px solid #486353;border-radius:10px;
+  padding:8px 10px;
+}
+.basics-icon{font-size:19px;line-height:1.1;flex:none;margin-top:1px}
+.basics-text strong{
+  display:block;font-size:11.5px;color:#ffecc9;font-weight:850;margin-bottom:1px;
+}
+.basics-text span{
+  display:block;font-size:10.5px;color:#d7e5db;line-height:1.3;
+}
+
 .food-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;text-align:left}
 .food-card{
   background:#21352b;border:2px solid #496656;border-radius:10px;
@@ -245,6 +263,11 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
   #overlay{padding:6px}.dialog{padding:8px 10px;border-radius:14px}
   .dialog .emoji{font-size:20px}.dialog h2{font-size:15px;margin-bottom:2px}.dialog .tagline{font-size:9px;margin-bottom:4px}
   .dialog p.objective{font-size:9.5px;padding:4px 6px;margin-bottom:5px}
+  .basics-list{gap:4px;margin:2px 0 6px}
+  .basics-item{padding:5px 8px;gap:7px}
+  .basics-icon{font-size:16px}
+  .basics-text strong{font-size:10.5px}
+  .basics-text span{font-size:9.5px}
   .food-grid{gap:4px;margin-bottom:5px}.food-card{padding:4px 6px}
   .food-card .f-emoji{font-size:16px}.food-card strong{font-size:11px}.food-card small{display:none}
   .btn-row button{min-height:32px;padding:6px 8px;font-size:11.5px}
@@ -318,7 +341,7 @@ const init = () => {
         {name:'1. The lift',milestone:20,desc:'Lift the cone smoothly to your mouth for 20% eaten.'},
         {name:'2. Dip it!',milestone:35,desc:'Dip into the rainbow sprinkles first, then eat to 35%.'},
         {name:'3. Wobbling head',milestone:55,desc:'The head sways side to side! Time your bite to 55%.'},
-        {name:'4. Extra flaky',milestone:75,desc:'Extra melty & fragile! Climb slowly to 75%.'},
+        {name:'4. Extra melty',milestone:75,desc:'Extra melty & fragile! Climb slowly to 75%.'},
         {name:'5. Final Crumble & Sneeze',milestone:100,desc:'Half speed threshold & watch for repeated sneezes!'}
       ]
     },
@@ -393,6 +416,7 @@ const init = () => {
   let elapsedTime = 0;
   let lastRunSummary = null;
   let scoreSubmittedForRun = false;
+  let lastOverlayView = 'intro';
 
   let hazards = [];
   let particles = [];
@@ -1299,14 +1323,67 @@ const init = () => {
     });
     $('lbBackBtn').addEventListener('click', () => {
       if(complete && lastRunSummary) showResultOverlay(true);
-      else showStartOverlay();
+      else if(lastOverlayView === 'foodSelect') showStartOverlay();
+      else showIntroOverlay();
     });
 
     await loadTab(activeFood);
   }
 
+  // Dedicated first page: Aim of the game + Basics
+  function showIntroOverlay(){
+    playing=false; held=false; pointer=null; lastOverlayView='intro';
+    hideChallengeToast();
+
+    $('overlay').style.display='flex';
+    $('overlay').innerHTML=`<div class="dialog">
+      <div class="emoji">👕</div>
+      <h2>Messy Man</h2>
+      <div class="tagline">Save the shirt: Beat the clock</div>
+      <div class="basics-list">
+        <div class="basics-item">
+          <div class="basics-icon">🎯</div>
+          <div class="basics-text">
+            <strong>The Aim</strong>
+            <span>Eat 100% of your meal while keeping your shirt as spotless as possible. Lowest final shirt % wins!</span>
+          </div>
+        </div>
+        <div class="basics-item">
+          <div class="basics-icon">👆</div>
+          <div class="basics-text">
+            <strong>Smooth Drag &amp; Auto-Bite</strong>
+            <span>Drag food slowly up to the mouth to auto-bite. Moving too fast sheds crumbs; aiming dead centre scores bigger bites.</span>
+          </div>
+        </div>
+        <div class="basics-item">
+          <div class="basics-icon">🐝</div>
+          <div class="basics-text">
+            <strong>Hazards &amp; 5 Challenges</strong>
+            <span>Dodge bugs, steam, napkins &amp; swooping birds. Watch out for dipping bowls, a wobbling head, and Stage 5 sneezes (+1% each)!</span>
+          </div>
+        </div>
+        <div class="basics-item">
+          <div class="basics-icon">⏱️</div>
+          <div class="basics-text">
+            <strong>Beat the Clock</strong>
+            <span>Finish under <b>50s</b> to earn a speed bonus scaling up to <b>30% off</b> your final shirt score (maxed at 30s).</span>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="introNextBtn">CHOOSE FOOD</button>
+        <button type="button" id="introLbBtn" class="btn-alt">LEADERBOARD</button>
+      </div>
+    </div>`;
+
+    $('introNextBtn').addEventListener('click', showStartOverlay);
+    $('introLbBtn').addEventListener('click', () => openLeaderboardModal(selectedFoodId));
+    updateUI();
+    drawScene(performance.now()/1000);
+  }
+
   function showStartOverlay(){
-    playing=false; held=false; pointer=null;
+    playing=false; held=false; pointer=null; lastOverlayView='foodSelect';
     hideChallengeToast();
     const cards = Object.values(FOODS).map(f=>`
       <button type="button" class="food-card ${f.id===selectedFoodId?'selected':''}" data-food="${f.id}">
@@ -1319,12 +1396,14 @@ const init = () => {
     $('overlay').style.display='flex';
     $('overlay').innerHTML=`<div class="dialog">
       <div class="emoji">${cfg.emoji}</div>
-      <h2>Messy Man</h2>
-      <div class="tagline">Save the shirt: Beat the clock</div>
-      <p class="objective">Drag your food to the mouth for an <b>auto-bite</b> (aim dead centre for bigger bites!). Move smoothly to stop crumbs, dodge bugs &amp; swooping birds, and finish <b>under 50s</b> for up to <b>30% off</b> your shirt score (scaling down to 30s)!</p>
+      <h2>Choose Your Meal</h2>
+      <div class="tagline">Pick a food &amp; difficulty</div>
       <div class="food-grid">${cards}</div>
       <div class="btn-row">
         <button id="startBtn">START EATING ${cfg.name.toUpperCase()}</button>
+      </div>
+      <div class="btn-row" style="margin-top:6px">
+        <button type="button" id="startHowBtn" class="btn-alt">HOW TO PLAY</button>
         <button type="button" id="startLbBtn" class="btn-alt">LEADERBOARD</button>
       </div>
     </div>`;
@@ -1338,6 +1417,7 @@ const init = () => {
       });
     });
     $('startBtn').addEventListener('click', startGame);
+    $('startHowBtn').addEventListener('click', showIntroOverlay);
     $('startLbBtn').addEventListener('click', () => openLeaderboardModal(selectedFoodId));
     updateUI();
     drawScene(performance.now()/1000);
@@ -1680,7 +1760,7 @@ const init = () => {
     new ResizeObserver(()=>drawScene(performance.now()/1000)).observe(wrap);
   }
 
-  showStartOverlay();
+  showIntroOverlay();
   requestAnimationFrame(drawFrame);
 };
 
